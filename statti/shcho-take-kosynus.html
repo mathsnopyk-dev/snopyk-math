@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7C6CEEDRTM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-7C6CEEDRTM");
+  // Натискання на будь-яке посилання в Telegram рахуємо як звернення.
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest && e.target.closest('a[href*="t.me/"]');
+    if (link) gtag("event", "contact_telegram", { link_url: link.href });
+  });
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Що таке косинус простими словами — тінь від вежі | snopyk.math</title>
+<meta name="description" content="Що таке косинус простими словами: тінь Пізанської вежі, формула «тінь ÷ довжина вежі», значення cos 0°, cos 60°, cos 90°, приклад, типові помилки й міні-тест.">
+<link rel="canonical" href="https://snopykmath.com/statti/shcho-take-kosynus">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="snopyk.math">
+<meta property="og:title" content="Що таке косинус простими словами — тінь від вежі">
+<meta property="og:description" content="Що таке косинус простими словами: тінь Пізанської вежі, формула «тінь ÷ довжина вежі», значення cos 0°, cos 60°, cos 90°, приклад, типові помилки й міні-тест.">
+<meta property="og:url" content="https://snopykmath.com/statti/shcho-take-kosynus">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:image" content="https://snopykmath.com/assets/articles/cover-kosynus.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://snopykmath.com/assets/articles/cover-kosynus.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Що таке косинус простими словами — тінь від вежі","description":"Що таке косинус простими словами: тінь Пізанської вежі, формула «тінь ÷ довжина вежі», значення cos 0°, cos 60°, cos 90°, приклад, типові помилки й міні-тест.","inLanguage":"uk","datePublished":"2026-11-22","dateModified":"2026-11-22","author":{"@type":"Person","name":"Ірина Снопик"},"publisher":{"@type":"Organization","name":"snopyk.math","logo":{"@type":"ImageObject","url":"https://snopykmath.com/assets/images/logo-512.png"}},"mainEntityOfPage":"https://snopykmath.com/statti/shcho-take-kosynus"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Що таке косинус простими словами?","acceptedAnswer":{"@type":"Answer","text":"Це частка тіні від довжини: коли сонце стоїть просто над головою, довжина тіні вежі, поділена на довжину самої вежі, дорівнює косинусу кута, під яким вона стоїть до землі."}},{"@type":"Question","name":"Чому cos 60° дорівнює ½?","acceptedAnswer":{"@type":"Answer","text":"Під кутом 60° тінь вежі рівно вдвічі коротша за саму вежу. Наприклад, вежа 56 м дає тінь 28 м, і 28 ÷ 56 = ½."}},{"@type":"Question","name":"Чому cos 90° дорівнює 0?","acceptedAnswer":{"@type":"Answer","text":"Коли вежа стоїть прямо, вона не відкидає тіні, тому 0 ÷ довжина = 0."}},{"@type":"Question","name":"Чи може косинус бути більшим за 1?","acceptedAnswer":{"@type":"Answer","text":"Ні. Тінь ніколи не буває довшою за сам предмет, тому косинус завжди від 0 до 1 (для кутів від 0° до 90°)."}}]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=20261109k">
+<link rel="stylesheet" href="/css/test.css?v=20260925b">
+<link rel="stylesheet" href="/css/article.css?v=20261122a">
+</head>
+<body class="article-page">
+<a class="skip-link" href="#main">Перейти до змісту</a>
+<header class="site-header test-header">
+  <div class="container header-inner">
+    <a href="/" class="logo" aria-label="snopyk.math — на головну">
+      <span class="logo-mark" aria-hidden="true">S</span>
+      <span class="logo-text">snopyk<span class="logo-dot">.</span>math</span>
+    </a>
+    <a href="/materials#articles" class="test-back-link">← Усі статті</a>
+  </div>
+</header>
+
+<main id="main">
+  <article class="container article">
+    <nav class="article-crumbs" aria-label="Навігація"><a href="/">Головна</a> / <a href="/materials">Корисні матеріали</a> / Статті</nav>
+    <p class="article-tag">Тригонометрія · простими словами</p>
+    <h1>Як косинус мали тобі пояснити в школі</h1>
+    <p class="article-meta">22 листопада 2026 · 5 хв читання</p>
+    <img class="article-cover" src="/assets/articles/cover-kosynus.jpg" alt="Як косинус мали тобі пояснити в школі" width="1200" height="630">
+
+    <p class="article-lead">Косинус — це тінь. Уяви Пізанську вежу під сонцем: чим нижче вона нахилена, тим довша її тінь. Пояснюємо так, як мали пояснити в школі, — з малюнками й простими числами.</p>
+
+    <h2>Уяви Пізанську вежу і тінь від неї</h2>
+    <p>Уяви Пізанську вежу під сонцем, яке стоїть просто над головою. Від неї на землі лежить тінь. Косинус — це про цю тінь.</p>
+    <figure class="article-fig"><img src="/assets/articles/kosynus-1.jpg" alt="Нахилена Пізанська вежа на клітинці, сонце зверху і тінь на землі" width="1200" height="900" loading="lazy"><figcaption>Тінь — це «проєкція» вежі на землю.</figcaption></figure>
+
+    <h2>Як знайти косинус</h2>
+    <p>Щоб його знайти, потрібно довжину тіні поділити на довжину вежі. Скільки від вежі «пішло» в тінь, то й є косинус кута, під яким вона стоїть.</p>
+    <figure class="article-fig"><img src="/assets/articles/kosynus-2.jpg" alt="Формула: косинус дорівнює тінь, поділена на вежу" width="1200" height="900" loading="lazy"><figcaption>Тінь — на землі, вежа — це вся її довжина.</figcaption></figure>
+    <div class="formula-card">
+      <p class="formula">cos α = тінь ÷ довжина вежі</p>
+      <ul>
+        <li><b>α</b> — кут між вежею і землею.</li>
+        <li><b>тінь</b> — яку довжину займає на землі.</li>
+        <li><b>довжина вежі</b> — вся вежа, від низу до верху.</li>
+      </ul>
+      <p class="formula-note">Сонце має стояти просто над головою, тоді тінь — це точна «проєкція» вежі на землю.</p>
+    </div>
+
+    <h2>Вежа стоїть прямо: косинус 90°</h2>
+    <p>Вежа стоїть прямо (90 градусів), тіні майже немає. Тому косинус 90 градусів дорівнює нулю.</p>
+    <figure class="article-fig"><img src="/assets/articles/kosynus-3.jpg" alt="Вежа стоїть вертикально, cos 90° = 0" width="1200" height="900" loading="lazy"><figcaption>Кут 90°: тіні нема.</figcaption></figure>
+
+    <p class="inline-hint"><span aria-hidden="true">👉</span> Тригонометрія в голові плутається? <a href="/#lead-form">На діагностиці</a> викладач знайде, де саме нитка загубилась, і пояснить так само просто.</p>
+
+    <h2>Нахилили до 60°: косинус ½</h2>
+    <p>Нахилили вежу до 60 градусів, і тінь стала рівно половиною її довжини. Тому косинус 60 градусів дорівнює ½.</p>
+    <figure class="article-fig"><img src="/assets/articles/kosynus-4.jpg" alt="Вежа під кутом 60°: тінь — половина вежі, cos 60° = ½" width="1200" height="900" loading="lazy"><figcaption>56 м ÷ 2 = 28 м: тінь удвічі коротша за вежу.</figcaption></figure>
+
+    <h2>Вежа лягла: косинус 0°</h2>
+    <p>А коли вежа лягла на землю (0 градусів), тінь дорівнює всій вежі. Тому косинус 0 градусів дорівнює 1.</p>
+    <figure class="article-fig"><img src="/assets/articles/kosynus-5.jpg" alt="Вежа лежить на землі, тінь дорівнює вежі, cos 0° = 1" width="1200" height="900" loading="lazy"><figcaption>Кут 0°: уся вежа «пішла» в тінь.</figcaption></figure>
+
+    <h2>Косинус не буває більшим за 1</h2>
+    <p class="article-callout">Тінь не може бути довшою за саму вежу, тому косинус гострого кута завжди від 0 до 1. Тангенс інший: він може бути й більшим за 1, про це у статті <a href="/statti/shcho-take-tanhens">«Як тангенс мали тобі пояснити в школі»</a>.</p>
+
+    <h2>Шпаргалка: значення косинуса</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Кут вежі до землі</th><th>Яка тінь</th><th>cos</th></tr></thead>
+        <tbody><tr><td>0°</td><td>вежа лежить, тінь = уся вежа</td><td>1</td></tr><tr><td>30°</td><td>тінь майже як вежа</td><td>≈ 0,87</td></tr><tr><td>45°</td><td>тінь коротша за вежу приблизно на 30%</td><td>≈ 0,71</td></tr><tr><td>60°</td><td>тінь — половина вежі</td><td>0,5</td></tr><tr><td>90°</td><td>вежа стоїть, тіні нема</td><td>0</td></tr></tbody>
+      </table>
+    </div>
+
+    <h2>Перевіримо на прикладі: справжня Піза</h2>
+    <p>Пізанська вежа висока приблизно <b>56 м</b> і нахилена приблизно на 4° від вертикалі, тобто стоїть під кутом близько 86° до землі. Яку тінь вона дає, якщо сонце просто над головою? Тінь = 56 × cos 86° ≈ 56 × 0,07 ≈ <b>4 м</b>.</p>
+    <p>А тепер навпаки: вежа 40 м нахилилась до 60°. Тінь = 40 × cos 60° = 40 × ½ = <b>20 м</b>.</p>
+    <p class="article-callout">Формула в іншому вигляді: <b>тінь = довжина вежі × cos α</b>.</p>
+
+    <h2>Типові помилки</h2>
+    <ol class="article-list">
+      <li><b>Плутають косинус із синусом.</b> Косинус — це тінь на землі, синус — це висота, до якої дістає вершина.</li>
+      <li><b>Діляють навпаки.</b> Косинус — це «тінь ÷ вежа», а не «вежа ÷ тінь».</li>
+      <li><b>Кажуть, що cos 90° = 1.</b> Правильно: cos 90° = 0, а cos 0° = 1.</li>
+      <li><b>Забувають режим градусів на калькуляторі.</b> Для cos 60° калькулятор має бути в градусах.</li>
+    </ol>
+
+    <h2>Міні-тест: перевір себе</h2>
+    <div class="quiz">
+      <p><b>1.</b> Чому дорівнює cos 60°?<br>А) 0 · Б) ½ · В) 1</p>
+      <p><b>2.</b> Вежа 20 м лежить на землі (0°). Яка її тінь?<br>А) 0 м · Б) 10 м · В) 20 м</p>
+      <p><b>3.</b> Чи може косинус гострого кута дорівнювати 2?<br>А) так · Б) ні</p>
+      <details><summary>Показати відповіді</summary><p>1 — Б, 2 — В (20 × 1 = 20 м), 3 — Б (тінь не довша за вежу).</p></details>
+    </div>
+
+    <h2>Часті питання</h2>
+    <div class="article-faq">
+      <details><summary>Що таке косинус простими словами?</summary><p>Це частка тіні від довжини: коли сонце стоїть просто над головою, довжина тіні вежі, поділена на довжину самої вежі, дорівнює косинусу кута, під яким вона стоїть до землі.</p></details><details><summary>Чому cos 60° дорівнює ½?</summary><p>Під кутом 60° тінь вежі рівно вдвічі коротша за саму вежу. Наприклад, вежа 56 м дає тінь 28 м, і 28 ÷ 56 = ½.</p></details><details><summary>Чому cos 90° дорівнює 0?</summary><p>Коли вежа стоїть прямо, вона не відкидає тіні, тому 0 ÷ довжина = 0.</p></details><details><summary>Чи може косинус бути більшим за 1?</summary><p>Ні. Тінь ніколи не буває довшою за сам предмет, тому косинус завжди від 0 до 1 (для кутів від 0° до 90°).</p></details>
+    </div>
+
+    <p class="inline-hint"><span aria-hidden="true">👉</span> Читайте також: <a href="/statti/shcho-take-synus">Як синус мали тобі пояснити в школі</a> та <a href="/statti/shcho-take-tanhens">Як тангенс мали тобі пояснити в школі</a>.</p>
+
+    <aside class="article-author">
+      <picture>
+        <source srcset="/assets/images/founder-photo.webp" type="image/webp">
+        <img src="/assets/images/founder-photo.png" alt="Ірина Снопик" width="96" height="96" loading="lazy">
+      </picture>
+      <div>
+        <p class="article-author-name">Ірина Снопик</p>
+        <p class="article-author-bio">Засновниця snopyk.math, математик за освітою. Викладаю 9 років, підготувала понад 150 учнів, сама склала ЗНО з математики на 189 балів.</p>
+      </div>
+    </aside>
+
+    <aside class="article-cta">
+      <h2>Хочете, щоб математику так пояснювали на кожному уроці?</h2>
+      <p>Ми пояснюємо складне простими словами — від шкільних тем до вищої математики. Почніть з уроку-діагностики: викладач побачить, де прогалини, і складе план.</p>
+      <div class="article-cta-actions">
+        <a href="/#lead-form" class="btn btn-white btn-lg">Записатись на діагностику</a>
+        <a href="/test" class="btn btn-outline-white btn-lg">Пройти тест рівня</a>
+      </div>
+    </aside>
+  </article>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h2 class="footer-title">Контакти</h2>
+        <ul role="list">
+          <li><a href="/#lead-form">Записатися на діагностику</a></li>
+          <li><a href="https://t.me/snopyk_math_manager1" target="_blank" rel="noopener">Написати в Telegram</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-title">Напрями</h2>
+        <ul role="list">
+          <li><a href="/#audience">Математика 5–11 клас</a></li>
+          <li><a href="/nmt">Підготовка до НМТ</a></li>
+          <li><a href="/#audience">Навчання за кордоном</a></li>
+          <li><a href="/#audience">SAT та міжнародні іспити</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-title">Школа</h2>
+        <ul role="list">
+          <li><a href="/#how">Як це працює</a></li>
+          <li><a href="/#about">Про школу</a></li>
+          <li><a href="/#pricing">Ціни</a></li>
+          <li><a href="/#results">Результати учнів</a></li>
+          <li><a href="/#reviews">Відгуки</a></li>
+          <li><a href="/#faq">Питання й відповіді</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-title">Корисне</h2>
+        <ul role="list">
+          <li><a href="/materials">Корисні матеріали</a></li>
+          <li><a href="/test">Тест рівня</a></li>
+          <li><a href="/vacancy">Стати частиною команди</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-title">Ми в соцмережах</h2>
+        <ul role="list">
+          <li><a href="https://www.instagram.com/snopyk.math" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://t.me/snopyk_math" target="_blank" rel="noopener">Telegram-канал</a></li>
+          <li><a href="https://www.youtube.com/@snopyk_math" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.tiktok.com/@snopyk.math" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <a href="/" class="logo logo-footer">
+        <span class="logo-mark" aria-hidden="true">S</span>
+        <span class="logo-text">snopyk<span class="logo-dot">.</span>math</span>
+      </a>
+      <p class="footer-copy">
+        © <span id="year">2026</span> snopyk.math — онлайн-школа математики
+        · <a href="https://drive.google.com/file/d/1xS51puthIazZKLgg-EhiMAUw-Eq3Ri7i/view?usp=sharing" target="_blank" rel="noopener" class="footer-legal-link">Публічна оферта</a>
+        · <a href="/privacy" class="footer-legal-link">Політика конфіденційності</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://t.me/snopyk_math_manager1" class="tg-float" target="_blank" rel="noopener" aria-label="Написати нам у Telegram">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 4 3 11l6 2m12-9-4 16-8-6m12-10-8 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span class="tg-float-label">Написати в Telegram</span>
+</a>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
