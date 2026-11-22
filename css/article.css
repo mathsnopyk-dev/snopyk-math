@@ -100,3 +100,5 @@
 .article-author img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; object-position: top; background: var(--color-primary); flex: 0 0 auto; }
 .article .article-author-name { font-weight: 800; margin: 0 0 4px; }
 .article .article-author-bio { font-size: 0.93rem; color: var(--color-text-muted); margin: 0; }
+
+.article-fig img { width: 100%; height: auto; display: block; border-radius: var(--radius-lg); }

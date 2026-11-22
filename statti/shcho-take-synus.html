@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7C6CEEDRTM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-7C6CEEDRTM");
+  // Натискання на будь-яке посилання в Telegram рахуємо як звернення.
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest && e.target.closest('a[href*="t.me/"]');
+    if (link) gtag("event", "contact_telegram", { link_url: link.href });
+  });
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Що таке синус простими словами — драбина біля стіни | snopyk.math</title>
+<meta name="description" content="Що таке синус простими словами: драбина біля стіни, формула «висота ÷ довжина», значення sin 0°, sin 30°, sin 90°, приклад, типові помилки й міні-тест.">
+<link rel="canonical" href="https://snopykmath.com/statti/shcho-take-synus">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="snopyk.math">
+<meta property="og:title" content="Що таке синус простими словами — драбина біля стіни">
+<meta property="og:description" content="Що таке синус простими словами: драбина біля стіни, формула «висота ÷ довжина», значення sin 0°, sin 30°, sin 90°, приклад, типові помилки й міні-тест.">
+<meta property="og:url" content="https://snopykmath.com/statti/shcho-take-synus">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:image" content="https://snopykmath.com/assets/articles/cover-synus.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://snopykmath.com/assets/articles/cover-synus.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Що таке синус простими словами — драбина біля стіни","description":"Що таке синус простими словами: драбина біля стіни, формула «висота ÷ довжина», значення sin 0°, sin 30°, sin 90°, приклад, типові помилки й міні-тест.","inLanguage":"uk","datePublished":"2026-11-22","dateModified":"2026-11-22","author":{"@type":"Person","name":"Ірина Снопик"},"publisher":{"@type":"Organization","name":"snopyk.math","logo":{"@type":"ImageObject","url":"https://snopykmath.com/assets/images/logo-512.png"}},"mainEntityOfPage":"https://snopykmath.com/statti/shcho-take-synus"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Що таке синус простими словами?","acceptedAnswer":{"@type":"Answer","text":"Це відношення висоти, до якої дістала драбина, до її довжини. Чим крутіше стоїть драбина, тим більший синус."}},{"@type":"Question","name":"Чому sin 30° дорівнює ½?","acceptedAnswer":{"@type":"Answer","text":"У прямокутному трикутнику катет, що лежить проти кута 30°, удвічі коротший за гіпотенузу. Тому драбина під кутом 30° дістає рівно половину своєї довжини."}},{"@type":"Question","name":"Чому синус не більший за 1?","acceptedAnswer":{"@type":"Answer","text":"Висота, до якої дістає драбина, ніколи не перевищує її довжину. Отже, відношення «висота ÷ довжина» не може бути більшим за 1."}},{"@type":"Question","name":"Де синус потрібен у житті?","acceptedAnswer":{"@type":"Answer","text":"Щоб знайти висоту за кутом і довжиною: драбини, пандуси, дахи, траєкторії руху. Також синус описує коливання й хвилі — звук, світло, змінний струм."}}]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=20261109k">
+<link rel="stylesheet" href="/css/test.css?v=20260925b">
+<link rel="stylesheet" href="/css/article.css?v=20261122a">
+</head>
+<body class="article-page">
+<a class="skip-link" href="#main">Перейти до змісту</a>
+<header class="site-header test-header">
+  <div class="container header-inner">
+    <a href="/" class="logo" aria-label="snopyk.math — на головну">
+      <span class="logo-mark" aria-hidden="true">S</span>
+      <span class="logo-text">snopyk<span class="logo-dot">.</span>math</span>
+    </a>
+    <a href="/materials#articles" class="test-back-link">← Усі статті</a>
+  </div>
+</header>
+
+<main id="main">
+  <article class="container article">
+    <nav class="article-crumbs" aria-label="Навігація"><a href="/">Головна</a> / <a href="/materials">Корисні матеріали</a> / Статті</nav>
+    <p class="article-tag">Тригонометрія · простими словами</p>
+    <h1>Як синус мали тобі пояснити в школі</h1>
+    <p class="article-meta">22 листопада 2026 · 5 хв читання</p>
+    <img class="article-cover" src="/assets/articles/cover-synus.jpg" alt="Як синус мали тобі пояснити в школі" width="1200" height="630">
+
+    <p class="article-lead">Синус лякає всіх, хто бачив його лише як «протилежний катет ділити на гіпотенузу». Насправді це про драбину біля стіни: чим крутіше вона стоїть, тим вище дістає. Пояснюємо так, як мали пояснити в школі, — з малюнками й простими числами.</p>
+
+    <h2>Прислони драбину до стіни</h2>
+    <p>Прислони драбину до стіни. Синус показує, як високо ти зможеш піднятися.</p>
+    <figure class="article-fig"><img src="/assets/articles/synus-1.jpg" alt="Драбина, прислонена до стіни" width="1200" height="900" loading="lazy"><figcaption>Драбина біля стіни — уся тригонометрія в одному малюнку.</figcaption></figure>
+
+    <h2>Як знайти синус</h2>
+    <p>Щоб його знайти, потрібно висоту, до якої дістала драбина, поділити на її довжину.</p>
+    <figure class="article-fig"><img src="/assets/articles/synus-2.jpg" alt="Формула: синус кута дорівнює висота, поділена на довжину драбини" width="1200" height="900" loading="lazy"><figcaption>Кут α — це кут між драбиною і землею.</figcaption></figure>
+    <div class="formula-card">
+      <p class="formula">sin α = висота ÷ довжина драбини</p>
+      <ul>
+        <li><b>α</b> — кут між драбиною і землею.</li>
+        <li><b>висота</b> — до якої точки на стіні дістає драбина.</li>
+        <li><b>довжина</b> — скільки метрів сама драбина.</li>
+      </ul>
+      <p class="formula-note">Синус не має одиниць виміру: це просто число — яку частину довжини драбини займає висота.</p>
+    </div>
+
+    <h2>Драбина лежить на землі: синус 0°</h2>
+    <p>Поки драбина лежить на землі, вона ні до чого не дістає. Висота дорівнює нулю, тому синус 0 градусів дорівнює нулю.</p>
+    <figure class="article-fig"><img src="/assets/articles/synus-3.jpg" alt="Драбина лежить на землі, sin 0° = 0" width="1200" height="900" loading="lazy"><figcaption>Кут 0°: висоти немає.</figcaption></figure>
+
+    <h2>Кут 30°: синус дорівнює ½</h2>
+    <p>Якщо поставити її під кутом 30 градусів, синус дорівнює ½. Це означає, що чотириметрова драбина дістане лише до двометрової висоти.</p>
+    <figure class="article-fig"><img src="/assets/articles/synus-4.jpg" alt="Драбина 4 м під кутом 30° дістає висоти 2 м, sin 30° = ½" width="1200" height="900" loading="lazy"><figcaption>2 м ÷ 4 м = ½: драбина під 30° завжди дістає рівно половину своєї довжини.</figcaption></figure>
+
+    <p class="inline-hint"><span aria-hidden="true">👉</span> Хочете, щоб тригонометрія нарешті склалася в голові? <a href="/#lead-form">На діагностиці</a> викладач знайде, де саме загубилась нитка, і пояснить цю тему так само просто.</p>
+
+    <h2>Драбина стоїть вертикально: синус 90°</h2>
+    <p>А якщо поставити драбину строго вертикально, уся її довжина стане висотою. Тому синус 90 градусів дорівнює 1.</p>
+    <figure class="article-fig"><img src="/assets/articles/synus-5.jpg" alt="Драбина стоїть вертикально, sin 90° = 1" width="1200" height="900" loading="lazy"><figcaption>Кут 90°: висота дорівнює довжині драбини.</figcaption></figure>
+
+    <h2>Чому синус не буває більшим за 1</h2>
+    <p class="article-callout">Саме тому синус не буває більшим за одиницю: драбина не може дістати вище за власну довжину. Якщо в задачі в тебе вийшов синус 1,5 — десь помилка.</p>
+
+    <h2>Шпаргалка: значення синуса</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Кут драбини</th><th>Що з драбиною</th><th>sin</th></tr></thead>
+        <tbody><tr><td>0°</td><td>лежить на землі</td><td>0</td></tr><tr><td>30°</td><td>дістає половину довжини</td><td>½ (0,5)</td></tr><tr><td>45°</td><td>нахил посередині</td><td>≈ 0,71</td></tr><tr><td>60°</td><td>стоїть крутіше</td><td>≈ 0,87</td></tr><tr><td>90°</td><td>стоїть вертикально</td><td>1</td></tr></tbody>
+      </table>
+    </div>
+
+    <h2>Перевіримо на прикладі</h2>
+    <p>Драбина завдовжки <b>6 м</b> стоїть під кутом <b>30°</b>. До якої висоти вона дістане?</p>
+    <p>Висота = довжина × синус кута = 6 × sin 30° = 6 × ½ = <b>3 м</b>.</p>
+    <p class="article-callout">Формула в іншому вигляді: <b>висота = довжина × sin α</b>. Знаючи довжину драбини й кут, висоту знаходять множенням.</p>
+
+    <h2>Типові помилки</h2>
+    <ol class="article-list">
+      <li><b>Діляють навпаки.</b> Якщо довжину драбини поділити на висоту, вийде число більше 1 — а синус так не буває. Висота завжди зверху.</li>
+      <li><b>Думають, що синус залежить від довжини драбини.</b> Ні: довша чи коротша драбина під тим самим кутом має той самий синус — змінюються лише метри.</li>
+      <li><b>Плутають градуси й радіани на калькуляторі.</b> Для sin 30° калькулятор має бути в режимі градусів, інакше вийде зовсім інше число.</li>
+      <li><b>Забувають, що синус — це число без одиниць.</b> «Синус 3 м» — помилка: 3 м — це висота, а синус — ½.</li>
+    </ol>
+
+    <h2>Міні-тест: перевір себе</h2>
+    <div class="quiz">
+      <p><b>1.</b> Чому дорівнює sin 0°?<br>А) 0 · Б) 1 · В) ½</p>
+      <p><b>2.</b> Драбина 4 м стоїть під кутом 30°. До якої висоти вона дістане?<br>А) 1 м · Б) 2 м · В) 4 м</p>
+      <p><b>3.</b> Чи може синус дорівнювати 1,5?<br>А) так · Б) ні</p>
+      <details><summary>Показати відповіді</summary><p>1 — А, 2 — Б (4 × ½ = 2 м), 3 — Б (драбина не дістане вище за власну довжину).</p></details>
+    </div>
+
+    <h2>Часті питання</h2>
+    <div class="article-faq">
+      <details><summary>Що таке синус простими словами?</summary><p>Це відношення висоти, до якої дістала драбина, до її довжини. Чим крутіше стоїть драбина, тим більший синус.</p></details>
+      <details><summary>Чому sin 30° дорівнює ½?</summary><p>У прямокутному трикутнику катет, що лежить проти кута 30°, удвічі коротший за гіпотенузу. Тому драбина під кутом 30° дістає рівно половину своєї довжини.</p></details>
+      <details><summary>Чому синус не більший за 1?</summary><p>Висота, до якої дістає драбина, ніколи не перевищує її довжину. Отже, відношення «висота ÷ довжина» не може бути більшим за 1.</p></details>
+      <details><summary>Де синус потрібен у житті?</summary><p>Щоб знайти висоту за кутом і довжиною: драбини, пандуси, дахи, траєкторії руху. Також синус описує коливання й хвилі — звук, світло, змінний струм.</p></details>
+    </div>
+
+    <p class="inline-hint"><span aria-hidden="true">👉</span> Читайте також: <a href="/statti/shcho-take-tanhens">Як тангенс мали тобі пояснити в школі</a>. Те саме, але про нахил дороги: тангенс — це підйом, поділений на відстань уперед.</p>
+
+    <aside class="article-author">
+      <picture>
+        <source srcset="/assets/images/founder-photo.webp" type="image/webp">
+        <img src="/assets/images/founder-photo.png" alt="Ірина Снопик" width="96" height="96" loading="lazy">
+      </picture>
+      <div>
+        <p class="article-author-name">Ірина Снопик</p>
+        <p class="article-author-bio">Засновниця snopyk.math, математик за освітою. Викладаю 9 років, підготувала понад 150 учнів, сама склала ЗНО з математики на 189 балів.</p>
+      </div>
+    </aside>
+
+    <aside class="article-cta">
+      <h2>Хочете, щоб математику так пояснювали на кожному уроці?</h2>
+      <p>Ми пояснюємо складне простими словами — від шкільних тем до вищої математики. Почніть з уроку-діагностики: викладач побачить, де прогалини, і складе план.</p>
+      <div class="article-cta-actions">
+        <a href="/#lead-form" class="btn btn-white btn-lg">Записатись на діагностику</a>
+        <a href="/test" class="btn btn-outline-white btn-lg">Пройти тест рівня</a>
+      </div>
+    </aside>
+  </article>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h2 class="footer-title">Контакти</h2>
+        <ul role="list">
+          <li><a href="/#lead-form">Записатися на діагностику</a></li>
+          <li><a href="https://t.me/snopyk_math_manager1" target="_blank" rel="noopener">Написати в Telegram</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-title">Напрями</h2>
+        <ul role="list">
+          <li><a href="/#audience">Математика 5–11 клас</a></li>
+          <li><a href="/nmt">Підготовка до НМТ</a></li>
+          <li><a href="/#audience">Навчання за кордоном</a></li>
+          <li><a href="/#audience">SAT та міжнародні іспити</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-title">Школа</h2>
+        <ul role="list">
+          <li><a href="/#how">Як це працює</a></li>
+          <li><a href="/#about">Про школу</a></li>
+          <li><a href="/#pricing">Ціни</a></li>
+          <li><a href="/#results">Результати учнів</a></li>
+          <li><a href="/#reviews">Відгуки</a></li>
+          <li><a href="/#faq">Питання й відповіді</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-title">Корисне</h2>
+        <ul role="list">
+          <li><a href="/materials">Корисні матеріали</a></li>
+          <li><a href="/test">Тест рівня</a></li>
+          <li><a href="/vacancy">Стати частиною команди</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-title">Ми в соцмережах</h2>
+        <ul role="list">
+          <li><a href="https://www.instagram.com/snopyk.math" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://t.me/snopyk_math" target="_blank" rel="noopener">Telegram-канал</a></li>
+          <li><a href="https://www.youtube.com/@snopyk_math" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.tiktok.com/@snopyk.math" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <a href="/" class="logo logo-footer">
+        <span class="logo-mark" aria-hidden="true">S</span>
+        <span class="logo-text">snopyk<span class="logo-dot">.</span>math</span>
+      </a>
+      <p class="footer-copy">
+        © <span id="year">2026</span> snopyk.math — онлайн-школа математики
+        · <a href="https://drive.google.com/file/d/1xS51puthIazZKLgg-EhiMAUw-Eq3Ri7i/view?usp=sharing" target="_blank" rel="noopener" class="footer-legal-link">Публічна оферта</a>
+        · <a href="/privacy" class="footer-legal-link">Політика конфіденційності</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://t.me/snopyk_math_manager1" class="tg-float" target="_blank" rel="noopener" aria-label="Написати нам у Telegram">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 4 3 11l6 2m12-9-4 16-8-6m12-10-8 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span class="tg-float-label">Написати в Telegram</span>
+</a>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

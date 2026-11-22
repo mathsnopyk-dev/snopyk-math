@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7C6CEEDRTM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-7C6CEEDRTM");
+  // Натискання на будь-яке посилання в Telegram рахуємо як звернення.
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest && e.target.closest('a[href*="t.me/"]');
+    if (link) gtag("event", "contact_telegram", { link_url: link.href });
+  });
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Що таке тангенс простими словами — нахил дороги | snopyk.math</title>
+<meta name="description" content="Що таке тангенс простими словами: нахил дороги, формула «підйом ÷ відстань уперед», значення tg 0°, tg 45°, знак «підйом 10%», приклад, типові помилки й міні-тест.">
+<link rel="canonical" href="https://snopykmath.com/statti/shcho-take-tanhens">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="snopyk.math">
+<meta property="og:title" content="Що таке тангенс простими словами — нахил дороги">
+<meta property="og:description" content="Що таке тангенс простими словами: нахил дороги, формула «підйом ÷ відстань уперед», значення tg 0°, tg 45°, знак «підйом 10%», приклад, типові помилки й міні-тест.">
+<meta property="og:url" content="https://snopykmath.com/statti/shcho-take-tanhens">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:image" content="https://snopykmath.com/assets/articles/cover-tanhens.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://snopykmath.com/assets/articles/cover-tanhens.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Що таке тангенс простими словами — нахил дороги","description":"Що таке тангенс простими словами: нахил дороги, формула «підйом ÷ відстань уперед», значення tg 0°, tg 45°, знак «підйом 10%», приклад, типові помилки й міні-тест.","inLanguage":"uk","datePublished":"2026-11-22","dateModified":"2026-11-22","author":{"@type":"Person","name":"Ірина Снопик"},"publisher":{"@type":"Organization","name":"snopyk.math","logo":{"@type":"ImageObject","url":"https://snopykmath.com/assets/images/logo-512.png"}},"mainEntityOfPage":"https://snopykmath.com/statti/shcho-take-tanhens"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Що таке тангенс простими словами?","acceptedAnswer":{"@type":"Answer","text":"Це нахил дороги: підйом, поділений на відстань уперед по горизонталі. Чим крутіша дорога, тим більший тангенс."}},{"@type":"Question","name":"Чому tg 45° дорівнює 1?","acceptedAnswer":{"@type":"Answer","text":"Під кутом 45° дорога піднімається рівно на стільки, на скільки проходить уперед: наприклад, 100 м уперед і 100 м вгору. Тому відношення дорівнює 1."}},{"@type":"Question","name":"Чому tg 90° не існує?","acceptedAnswer":{"@type":"Answer","text":"На 90° дорога стає стіною, відстань уперед дорівнює нулю, а ділити на нуль не можна."}},{"@type":"Question","name":"Що означає знак «підйом 10%»?","acceptedAnswer":{"@type":"Answer","text":"На кожні 100 м уперед дорога піднімається на 10 м, тобто тангенс кута нахилу дорівнює 0,1."}}]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=20261109k">
+<link rel="stylesheet" href="/css/test.css?v=20260925b">
+<link rel="stylesheet" href="/css/article.css?v=20261122a">
+</head>
+<body class="article-page">
+<a class="skip-link" href="#main">Перейти до змісту</a>
+<header class="site-header test-header">
+  <div class="container header-inner">
+    <a href="/" class="logo" aria-label="snopyk.math — на головну">
+      <span class="logo-mark" aria-hidden="true">S</span>
+      <span class="logo-text">snopyk<span class="logo-dot">.</span>math</span>
+    </a>
+    <a href="/materials#articles" class="test-back-link">← Усі статті</a>
+  </div>
+</header>
+
+<main id="main">
+  <article class="container article">
+    <nav class="article-crumbs" aria-label="Навігація"><a href="/">Головна</a> / <a href="/materials">Корисні матеріали</a> / Статті</nav>
+    <p class="article-tag">Тригонометрія · простими словами</p>
+    <h1>Як тангенс мали тобі пояснити в школі</h1>
+    <p class="article-meta">22 листопада 2026 · 5 хв читання</p>
+    <img class="article-cover" src="/assets/articles/cover-tanhens.jpg" alt="Як тангенс мали тобі пояснити в школі" width="1200" height="630">
+
+    <p class="article-lead">Тангенс — це нахил дороги: наскільки вона крута. Саме його показує дорожній знак «підйом 10%». Пояснюємо так, як мали пояснити в школі, — з малюнками й простими числами.</p>
+
+    <h2>Уяви дорогу, яка піднімається вгору</h2>
+    <p>Уяви дорогу, яка піднімається вгору. Тангенс показує, наскільки вона крута.</p>
+    <figure class="article-fig"><img src="/assets/articles/tanhens-1.jpg" alt="Дорога під кутом вгору на клітинці" width="1200" height="900" loading="lazy"><figcaption>Чим крутіша дорога, тим більший тангенс.</figcaption></figure>
+
+    <h2>Як знайти тангенс</h2>
+    <p>Щоб його знайти, потрібно підйом (на скільки піднявся) поділити на відстань уперед (скільки проїхав по горизонталі).</p>
+    <figure class="article-fig"><img src="/assets/articles/tanhens-2.jpg" alt="Формула: тангенс дорівнює вгору, поділене на вперед" width="1200" height="900" loading="lazy"><figcaption>Підйом — це «вгору», відстань по горизонталі — «вперед».</figcaption></figure>
+    <div class="formula-card">
+      <p class="formula">tg α = підйом ÷ відстань уперед</p>
+      <ul>
+        <li><b>α</b> — кут нахилу дороги до горизонталі.</li>
+        <li><b>підйом</b> — на скільки метрів піднявся.</li>
+        <li><b>відстань уперед</b> — скільки проїхав по горизонталі, як на карті.</li>
+      </ul>
+      <p class="formula-note">Відстань вважаємо по горизонталі, а не по самій дорозі — інакше вийде вже синус.</p>
+    </div>
+
+    <h2>Дорога рівна: тангенс 0°</h2>
+    <p>Дорога рівна, підйому немає. Тому тангенс 0 градусів дорівнює нулю.</p>
+    <figure class="article-fig"><img src="/assets/articles/tanhens-3.jpg" alt="Рівна дорога, tg 0° = 0" width="1200" height="900" loading="lazy"><figcaption>Кут 0°: піднятися нікуди.</figcaption></figure>
+
+    <h2>Кут 45°: тангенс дорівнює 1</h2>
+    <p>Проїхав 100 м уперед і піднявся на 100 м? Це кут 45 градусів, і тангенс дорівнює 1.</p>
+    <figure class="article-fig"><img src="/assets/articles/tanhens-4.jpg" alt="Дорога під 45°: 100 м уперед і 100 м вгору, tg 45° = 1" width="1200" height="900" loading="lazy"><figcaption>100 м ÷ 100 м = 1: скільки проїхав уперед, стільки й піднявся.</figcaption></figure>
+
+    <p class="inline-hint"><span aria-hidden="true">👉</span> Тригонометрія в голові плутається? <a href="/#lead-form">На діагностиці</a> викладач знайде, де саме нитка загубилась, і пояснить так само просто.</p>
+
+    <h2>Дорога стає стіною: тангенс 90° не існує</h2>
+    <p>А якщо дорога стає стіною (90 градусів), відстані вперед уже немає. Тому тангенс 90 градусів не існує.</p>
+    <figure class="article-fig"><img src="/assets/articles/tanhens-5.jpg" alt="Стіна, tg 90° не існує" width="1200" height="900" loading="lazy"><figcaption>Кут 90°: ділити на нуль не можна.</figcaption></figure>
+
+    <h2>Тангенс, на відміну від синуса, може бути більшим за 1</h2>
+    <p class="article-callout">Синус не може перевищити 1, бо драбина не дістає вище за власну довжину. А от дорога може бути крутішою за 45°: тоді підйом більший за відстань уперед, і тангенс більший за 1. Про синус — у статті <a href="/statti/shcho-take-synus">«Як синус мали тобі пояснити в школі»</a>.</p>
+
+    <h2>Шпаргалка: значення тангенса</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Кут дороги</th><th>Яка це дорога</th><th>tg</th></tr></thead>
+        <tbody><tr><td>0°</td><td>рівна</td><td>0</td></tr><tr><td>30°</td><td>пологий підйом</td><td>≈ 0,58</td></tr><tr><td>45°</td><td>100 м уперед — 100 м вгору</td><td>1</td></tr><tr><td>60°</td><td>крутий підйом</td><td>≈ 1,73</td></tr><tr><td>90°</td><td>стіна</td><td>не існує</td></tr></tbody>
+      </table>
+    </div>
+
+    <h2>Перевіримо на прикладі: знак «підйом 10%»</h2>
+    <p>Знак «підйом 10%» означає, що на кожні <b>100 м уперед</b> дорога піднімається на <b>10 м</b>. Тобто tg α = 10 ÷ 100 = <b>0,1</b> — це нахил приблизно 5,7°.</p>
+    <p>А тепер навпаки: дорога під кутом 30°, ти проїхав <b>200 м</b> по горизонталі. На скільки піднявся? Підйом = 200 × tg 30° ≈ 200 × 0,58 ≈ <b>116 м</b>.</p>
+    <p class="article-callout">Формула в іншому вигляді: <b>підйом = відстань уперед × tg α</b>.</p>
+
+    <h2>Типові помилки</h2>
+    <ol class="article-list">
+      <li><b>Беруть відстань по самій дорозі.</b> Для тангенса потрібна відстань по горизонталі. Якщо поділити підйом на довжину дороги, вийде синус.</li>
+      <li><b>Діляють навпаки.</b> Тангенс — це «вгору ÷ вперед», а не «вперед ÷ вгору».</li>
+      <li><b>Пишуть tg 90° = ∞ або 0.</b> Правильно: тангенс 90° не існує.</li>
+      <li><b>Забувають режим градусів на калькуляторі.</b> Для tg 45° калькулятор має бути в градусах.</li>
+    </ol>
+
+    <h2>Міні-тест: перевір себе</h2>
+    <div class="quiz">
+      <p><b>1.</b> Чому дорівнює tg 45°?<br>А) 0 · Б) 1 · В) не існує</p>
+      <p><b>2.</b> Дорога під кутом 45°, ти проїхав 200 м уперед. На скільки піднявся?<br>А) 100 м · Б) 200 м · В) 400 м</p>
+      <p><b>3.</b> Чи існує tg 90°?<br>А) так, дорівнює 0 · Б) ні</p>
+      <details><summary>Показати відповіді</summary><p>1 — Б, 2 — Б (200 × 1 = 200 м), 3 — Б (на стіні відстані вперед немає).</p></details>
+    </div>
+
+    <h2>Часті питання</h2>
+    <div class="article-faq">
+      <details><summary>Що таке тангенс простими словами?</summary><p>Це нахил дороги: підйом, поділений на відстань уперед по горизонталі. Чим крутіша дорога, тим більший тангенс.</p></details>
+      <details><summary>Чому tg 45° дорівнює 1?</summary><p>Під кутом 45° дорога піднімається рівно на стільки, на скільки проходить уперед: наприклад, 100 м уперед і 100 м вгору. Тому відношення дорівнює 1.</p></details>
+      <details><summary>Чому tg 90° не існує?</summary><p>На 90° дорога стає стіною, відстань уперед дорівнює нулю, а ділити на нуль не можна.</p></details>
+      <details><summary>Що означає знак «підйом 10%»?</summary><p>На кожні 100 м уперед дорога піднімається на 10 м, тобто тангенс кута нахилу дорівнює 0,1.</p></details>
+    </div>
+
+    <p class="inline-hint"><span aria-hidden="true">👉</span> Читайте також: <a href="/statti/shcho-take-synus">Як синус мали тобі пояснити в школі</a>. Те саме, але про драбину біля стіни: синус — це висота, поділена на довжину драбини.</p>
+
+    <aside class="article-author">
+      <picture>
+        <source srcset="/assets/images/founder-photo.webp" type="image/webp">
+        <img src="/assets/images/founder-photo.png" alt="Ірина Снопик" width="96" height="96" loading="lazy">
+      </picture>
+      <div>
+        <p class="article-author-name">Ірина Снопик</p>
+        <p class="article-author-bio">Засновниця snopyk.math, математик за освітою. Викладаю 9 років, підготувала понад 150 учнів, сама склала ЗНО з математики на 189 балів.</p>
+      </div>
+    </aside>
+
+    <aside class="article-cta">
+      <h2>Хочете, щоб математику так пояснювали на кожному уроці?</h2>
+      <p>Ми пояснюємо складне простими словами — від шкільних тем до вищої математики. Почніть з уроку-діагностики: викладач побачить, де прогалини, і складе план.</p>
+      <div class="article-cta-actions">
+        <a href="/#lead-form" class="btn btn-white btn-lg">Записатись на діагностику</a>
+        <a href="/test" class="btn btn-outline-white btn-lg">Пройти тест рівня</a>
+      </div>
+    </aside>
+  </article>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h2 class="footer-title">Контакти</h2>
+        <ul role="list">
+          <li><a href="/#lead-form">Записатися на діагностику</a></li>
+          <li><a href="https://t.me/snopyk_math_manager1" target="_blank" rel="noopener">Написати в Telegram</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-title">Напрями</h2>
+        <ul role="list">
+          <li><a href="/#audience">Математика 5–11 клас</a></li>
+          <li><a href="/nmt">Підготовка до НМТ</a></li>
+          <li><a href="/#audience">Навчання за кордоном</a></li>
+          <li><a href="/#audience">SAT та міжнародні іспити</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-title">Школа</h2>
+        <ul role="list">
+          <li><a href="/#how">Як це працює</a></li>
+          <li><a href="/#about">Про школу</a></li>
+          <li><a href="/#pricing">Ціни</a></li>
+          <li><a href="/#results">Результати учнів</a></li>
+          <li><a href="/#reviews">Відгуки</a></li>
+          <li><a href="/#faq">Питання й відповіді</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-title">Корисне</h2>
+        <ul role="list">
+          <li><a href="/materials">Корисні матеріали</a></li>
+          <li><a href="/test">Тест рівня</a></li>
+          <li><a href="/vacancy">Стати частиною команди</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-title">Ми в соцмережах</h2>
+        <ul role="list">
+          <li><a href="https://www.instagram.com/snopyk.math" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://t.me/snopyk_math" target="_blank" rel="noopener">Telegram-канал</a></li>
+          <li><a href="https://www.youtube.com/@snopyk_math" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.tiktok.com/@snopyk.math" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <a href="/" class="logo logo-footer">
+        <span class="logo-mark" aria-hidden="true">S</span>
+        <span class="logo-text">snopyk<span class="logo-dot">.</span>math</span>
+      </a>
+      <p class="footer-copy">
+        © <span id="year">2026</span> snopyk.math — онлайн-школа математики
+        · <a href="https://drive.google.com/file/d/1xS51puthIazZKLgg-EhiMAUw-Eq3Ri7i/view?usp=sharing" target="_blank" rel="noopener" class="footer-legal-link">Публічна оферта</a>
+        · <a href="/privacy" class="footer-legal-link">Політика конфіденційності</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://t.me/snopyk_math_manager1" class="tg-float" target="_blank" rel="noopener" aria-label="Написати нам у Telegram">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 4 3 11l6 2m12-9-4 16-8-6m12-10-8 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span class="tg-float-label">Написати в Telegram</span>
+</a>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
