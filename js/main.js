@@ -99,13 +99,13 @@
   });
 
   /* ---------- Testimonials carousel ---------- */
-  (() => {
-    const track = document.getElementById("carousel-track");
+  document.querySelectorAll(".carousel").forEach((root) => {
+    const track = root.querySelector(".carousel-track");
     if (!track) return;
 
-    const prevBtn = document.getElementById("carousel-prev");
-    const nextBtn = document.getElementById("carousel-next");
-    const dotsWrap = document.getElementById("carousel-dots");
+    const prevBtn = root.querySelector(".carousel-btn-prev");
+    const nextBtn = root.querySelector(".carousel-btn-next");
+    const dotsWrap = root.querySelector(".carousel-dots");
     const slides = Array.from(track.children);
 
     const videos = Array.from(track.querySelectorAll("video"));
@@ -164,7 +164,7 @@
     }, { passive: true });
 
     updateActiveState();
-  })();
+  });
 
   /* ---------- Modal ---------- */
   const overlay = document.getElementById("modal-overlay");
@@ -471,4 +471,15 @@
   document.addEventListener("click", (e) => { if (!drop.contains(e.target)) set(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
   drop.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => set(false)));
+})();
+
+/* ---------- "Авторські легкі пояснення": screens fall in when the block is visible ---------- */
+(function () {
+  const box = document.querySelector(".explain-wow");
+  if (!box) return;
+  if (!("IntersectionObserver" in window)) { box.classList.add("is-in"); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { box.classList.add("is-in"); io.disconnect(); setTimeout(() => box.classList.add("is-done"), 7500); } });
+  }, { threshold: 0.3 });
+  io.observe(box);
 })();
