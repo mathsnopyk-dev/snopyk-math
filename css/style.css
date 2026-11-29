@@ -2161,7 +2161,6 @@ img.pain-emoji { width: 44px; height: 44px; flex: 0 0 auto; }
   z-index: -1;
   background: radial-gradient(closest-side, #fff 62%, rgba(255, 255, 255, 0.85) 78%, rgba(255, 255, 255, 0));
 }
-.explain-kicker { font-size: 0.85rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-primary); margin-bottom: var(--space-3); }
 .explain-title { font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3.2rem); font-weight: 800; line-height: 1.08; margin: 0 0 var(--space-4); color: var(--color-primary); }
 .explain-title .hl { color: var(--color-primary); }
 .explain-text { font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem); font-weight: 600; line-height: 1.45; color: var(--color-primary); }
