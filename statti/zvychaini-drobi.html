@@ -125,14 +125,14 @@
     </div>
 
     <h2>Ділення дробів</h2>
-    <p>Ділення питає: скільки разів один шматок вміщується в іншому. Ріжемо обидва квадрати на однакові клітинки і ділимо кількість клітинок. Звідси правило «перевернути другий дріб і помножити».</p>
+    <p>Ділення питає: скільки разів другий шматок вміщується в першому. Наприклад, скільки восьмушок піци в трьох четвертинках? Викладаємо їх одну за одною і рахуємо: 6.</p>
     <div class="drib-widget" id="drib-div">
-      <svg viewBox="0 0 620 360" class="drib-svg" role="img" aria-label="Два квадрати на однаковій сітці і смужки з їхніх клітинок"></svg>
+      <svg viewBox="0 0 620 250" class="drib-svg" role="img" aria-label="Смужка з першим дробом і шматки другого дробу, викладені під нею"></svg>
       <div class="drib-controls">
-        <label for="dv-a"><span>Ділене, чисельник: <b data-out="a">3</b></span><input id="dv-a" type="range" data-k="a" min="1" max="5" value="3" data-max-from="b"></label>
-        <label for="dv-b"><span>Ділене, знаменник: <b data-out="b">5</b></span><input id="dv-b" type="range" data-k="b" min="2" max="6" value="5"></label>
-        <label for="dv-c"><span>Дільник, чисельник: <b data-out="c">2</b></span><input id="dv-c" type="range" data-k="c" min="1" max="3" value="2" data-max-from="d"></label>
-        <label for="dv-d"><span>Дільник, знаменник: <b data-out="d">3</b></span><input id="dv-d" type="range" data-k="d" min="2" max="6" value="3"></label>
+        <label for="dv-a"><span>Ділене, чисельник: <b data-out="a">3</b></span><input id="dv-a" type="range" data-k="a" min="1" max="4" value="3" data-max-from="b"></label>
+        <label for="dv-b"><span>Ділене, знаменник: <b data-out="b">4</b></span><input id="dv-b" type="range" data-k="b" min="2" max="8" value="4"></label>
+        <label for="dv-c"><span>Дільник, чисельник: <b data-out="c">1</b></span><input id="dv-c" type="range" data-k="c" min="1" max="8" value="1" data-max-from="d"></label>
+        <label for="dv-d"><span>Дільник, знаменник: <b data-out="d">8</b></span><input id="dv-d" type="range" data-k="d" min="2" max="8" value="8"></label>
       </div>
       <p class="drib-out"></p>
     </div>
@@ -233,6 +233,6 @@
 </a>
 <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 
-<script src="/js/drobi.js?v=20261201b"></script>
+<script src="/js/drobi.js?v=20261201d"></script>
 </body>
 </html>

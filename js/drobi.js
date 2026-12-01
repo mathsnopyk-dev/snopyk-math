@@ -151,22 +151,36 @@
         `<small>Синіх клітинок ${a}·${c} = ${a * c} — це чисельник. Усього клітинок ${b}·${d} = ${b * d} — це знаменник.</small>`;
   });
 
-  /* 4. Ділення: скільки разів одна купка клітинок вміщується в іншій */
+  /* 4. Ділення: скільки разів другий шматок вміщується в першому */
   const div = document.getElementById("drib-div");
   if (div) bind(div, (v) => {
-    const { a, b, c, d } = v, S = 170, G = a * d, P = c * b, maxN = Math.max(G, P), cw = Math.min(26, 560 / maxN);
-    let s = `<rect width="620" height="360" rx="20" fill="${C.bg}"/>`;
-    s += svgFrac(140, 30, a, b, C.greenLine) + svgFrac(480, 30, c, d, C.pinkLine);
-    s += grid(55, 85, S, b, d, (col) => (col < a ? C.green : null), C.greenLine, C.greenLine);
-    s += grid(395, 85, S, b, d, (col, row) => (row >= d - c ? C.pink : null), C.pinkLine, C.pinkLine);
-    s += text(310, 180, ":", 54, C.ink);
-    for (let i = 0; i < G; i++) s += `<rect x="${(30 + i * cw).toFixed(1)}" y="285" width="${cw.toFixed(1)}" height="26" fill="${C.green}" stroke="${C.greenLine}" stroke-width="1.5"/>`;
-    for (let i = 0; i < P; i++) s += `<rect x="${(30 + i * cw).toFixed(1)}" y="318" width="${cw.toFixed(1)}" height="26" fill="${C.pink}" stroke="${C.pinkLine}" stroke-width="1.5"/>`;
-    s += text(30, 276, `${G} зелених клітинок проти ${P} рожевих`, 15, C.ink, "start");
+    const { a, b, c, d } = v, L = lcm(b, d), A = (a * L) / b, P = (c * L) / d;
+    const X = 30, W = 560, cw = W / L;
+    let s = `<rect width="620" height="250" rx="20" fill="${C.bg}"/>`;
+    s += text(X, 36, `${a}/${b}`, 20, C.blue, "start");
+    for (let i = 0; i < L; i++)
+      s += `<rect x="${(X + i * cw).toFixed(1)}" y="48" width="${cw.toFixed(1)}" height="50" fill="${i < A ? C.blueFill : C.empty}" stroke="${C.blue}" stroke-width="${L > 24 ? 1 : 2}"/>`;
+    s += `<rect x="${X}" y="48" width="${W}" height="50" fill="none" stroke="${C.ink}" stroke-width="3.5"/>`;
+    s += text(X, 138, `шматки по ${c}/${d}`, 20, C.pinkLine, "start");
+    const full = Math.floor(A / P), rest = A - full * P;
+    for (let k = 0; k < full; k++) {
+      const x = X + k * P * cw, w = P * cw;
+      s += `<rect x="${x.toFixed(1)}" y="150" width="${w.toFixed(1)}" height="50" fill="${C.pink}" stroke="${C.pinkLine}" stroke-width="3"/>`;
+      if (w > 18) s += text(x + w / 2, 183, k + 1, w > 34 ? 22 : 15, C.ink);
+    }
+    if (rest) {
+      const x = X + full * P * cw;
+      s += `<rect x="${x.toFixed(1)}" y="150" width="${(rest * cw).toFixed(1)}" height="50" fill="${C.pink}" opacity="0.5"/>`;
+      s += `<rect x="${x.toFixed(1)}" y="150" width="${Math.min(P * cw, X + W - x).toFixed(1)}" height="50" fill="none" stroke="${C.pinkLine}" stroke-width="2.5" stroke-dasharray="6 5"/>`;
+    }
+    s += `<line x1="${X + A * cw}" y1="40" x2="${X + A * cw}" y2="210" stroke="${C.ink}" stroke-width="2" stroke-dasharray="5 5"/>`;
     div.querySelector("svg").innerHTML = s;
+    const res = nice(A, P);
     div.querySelector(".drib-out").innerHTML =
-      `${fr(a, b)} : ${fr(c, d)} = ${G} клітинок : ${P} клітинок = ${niceChain(G, P)}` +
-      `<small>Те саме дає правило «перевернути другий дріб»: ${fr(a, b)} × ${fr(d, c)} = ${fr(a * d, b * c)}. ` +
-      (G >= P ? `Рожева купка вміщується в зеленій ${G === P ? "рівно один раз" : "більше ніж один раз"}.` : `Рожева купка більша, тому вміщується лише частину разу.`) + `</small>`;
+      `${fr(a, b)} : ${fr(c, d)} = ${res}` +
+      `<small>${rest === 0 ? `Шматок ${c}/${d} вміщується в ${a}/${b} рівно ${A / P} ${A / P === 1 ? "раз" : (A / P) % 10 >= 2 && (A / P) % 10 <= 4 && ((A / P) < 10 || (A / P) > 20) ? "рази" : "разів"}.`
+        : full === 0 ? `Шматок ${c}/${d} більший, тому не вміщується жодного разу повністю — лише ${res} частину.`
+        : `Повністю вміщується ${full} ${full === 1 ? "раз" : full <= 4 ? "рази" : "разів"}, а останній шматок — лише частково. Разом ${res}.`}` +
+      ` Те саме дає правило «перевернути другий дріб і помножити»: ${fr(a, b)} × ${fr(d, c)} = ${niceChain(a * d, b * c)}.</small>`;
   });
 })();
