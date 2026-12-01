@@ -2,7 +2,7 @@
 (function () {
   const C = {
     bg: "#e8f0fe", ink: "#0b1b33", blue: "#004aad", blueFill: "#85b0ea", empty: "#ffffff",
-    green: "#bdeeb4", greenLine: "#3f9a35", pink: "#f6b3c3", pinkLine: "#c2185b",
+    green: "#bdeeb4", greenLine: "#3f9a35", pink: "#f6b3c3", pinkLine: "#c2185b", taken: "#d9dfea",
   };
   const F = 'font-family="Montserrat, sans-serif"';
   const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
@@ -94,9 +94,8 @@
   });
 
   /* 2. Додавання і віднімання */
-  const add = document.getElementById("drib-add");
-  if (add) bind(add, (v) => {
-    const { a, b, c, d } = v, minus = v.minus, common = v.common;
+  document.querySelectorAll("#drib-add, #drib-sub").forEach((add) => bind(add, (v) => {
+    const { a, b, c, d } = v, minus = add.id === "drib-sub", common = v.common;
     const L = lcm(b, d), A = (a * L) / b, Cc = (c * L) / d;
     const n1 = common ? L : b, n2 = common ? L : d;
     let s = `<rect width="700" height="260" rx="20" fill="${C.bg}"/>`;
@@ -109,23 +108,24 @@
       s += text(560, 160, "?", 80, C.blue);
       out.innerHTML = b === d
         ? `Шматки однакові, тому просто ${minus ? "віднімаємо" : "додаємо"} їх кількість. Увімкни «Розрізати на однакові шматки», щоб побачити відповідь.`
-        : `Шматки різного розміру: <b>1/${b}</b> і <b>1/${d}</b> піци. Скласти їх «як є» не можна — спершу розріжемо обидві піци на однакові шматки.`;
+        : `Шматки різного розміру: <b>1/${b}</b> і <b>1/${d}</b> піци. ${minus ? "Відняти" : "Скласти"} їх «як є» не можна — спершу розріжемо обидві піци на однакові шматки.`;
     } else if (minus && Cc > A) {
       s += text(560, 160, "?", 80, C.blue);
       out.innerHTML = `Другий дріб більший за перший, тож відняти не вийде: шматків у нас ${A}, а забрати треба ${Cc}. Зменш другий дріб.`;
     } else {
       const R = minus ? A - Cc : A + Cc;
       if (R <= L) {
-        s += pie(560, 130, 80, L, minus ? [[0, R, C.blueFill]] : [[0, A, C.blueFill], [A, R, C.pink]], C.blue);
+        s += pie(560, 130, 80, L, minus ? [[0, R, C.blueFill], [R, A, C.taken]] : [[0, A, C.blueFill], [A, R, C.pink]], C.blue);
       } else {
         s += pie(505, 130, 58, L, [[0, A, C.blueFill], [A, L, C.pink]], C.blue);
         s += pie(630, 130, 58, L, [[0, R - L, C.pink]], C.blue);
       }
       out.innerHTML = `${fr(a, b)} ${minus ? "−" : "+"} ${fr(c, d)} = ${fr(A, L)} ${minus ? "−" : "+"} ${fr(Cc, L)} = ${niceChain(R, L)}` +
-        `<small>Обидві піци розрізали на ${L} шматків: ${fr(a, b)} — це ${A} шматків, ${fr(c, d)} — це ${Cc}.</small>`;
+        `<small>Обидві піци розрізали на ${L} шматків: ${fr(a, b)} — це ${A} шматків, ${fr(c, d)} — це ${Cc}.` +
+        (minus ? ` З ${A} шматків забрали ${Cc} (сірі), лишилось ${R}.` : ` Разом ${R}.`) + `</small>`;
     }
     add.querySelector("svg").innerHTML = s;
-  });
+  }));
 
   /* 3. Множення: квадрат на квадрат */
   const mul = document.getElementById("drib-mul");
