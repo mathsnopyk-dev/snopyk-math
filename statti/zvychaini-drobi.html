@@ -125,14 +125,13 @@
     </div>
 
     <h2>Ділення дробів</h2>
-    <p>Ділення питає: скільки разів другий шматок вміщується в першому. Наприклад, скільки восьмушок піци в трьох четвертинках? Викладаємо їх одну за одною і рахуємо: 6.</p>
+    <p>Ділення питає: скільки порцій вийде. Лишилось ¾ шоколадки, а одна порція — ½ шоколадки. Скільки порцій? Одна повна і ще половина порції: ¾ : ½ = 1½.</p>
     <div class="drib-widget" id="drib-div">
-      <svg viewBox="0 0 620 250" class="drib-svg" role="img" aria-label="Смужка з першим дробом і шматки другого дробу, викладені під нею"></svg>
+      <svg viewBox="0 0 620 166" class="drib-svg" role="img" aria-label="Шоколадка, поділена на порції; порції пронумеровано"></svg>
       <div class="drib-controls">
-        <label for="dv-a"><span>Ділене, чисельник: <b data-out="a">3</b></span><input id="dv-a" type="range" data-k="a" min="1" max="4" value="3" data-max-from="b"></label>
-        <label for="dv-b"><span>Ділене, знаменник: <b data-out="b">4</b></span><input id="dv-b" type="range" data-k="b" min="2" max="8" value="4"></label>
-        <label for="dv-c"><span>Дільник, чисельник: <b data-out="c">1</b></span><input id="dv-c" type="range" data-k="c" min="1" max="8" value="1" data-max-from="d"></label>
-        <label for="dv-d"><span>Дільник, знаменник: <b data-out="d">8</b></span><input id="dv-d" type="range" data-k="d" min="2" max="8" value="8"></label>
+        <label for="dv-a"><span>Скільки шоколадки є, чисельник: <b data-out="a">3</b></span><input id="dv-a" type="range" data-k="a" min="1" max="8" value="3" data-max-from="b" data-max-mul="2"></label>
+        <label for="dv-b"><span>Скільки шоколадки є, знаменник: <b data-out="b">4</b></span><input id="dv-b" type="range" data-k="b" min="1" max="8" value="4"></label>
+        <label for="dv-d" class="drib-wide"><span>Одна порція: 1/<b data-out="d">2</b> шоколадки</span><input id="dv-d" type="range" data-k="d" min="2" max="8" value="2"></label>
       </div>
       <p class="drib-out"></p>
     </div>
@@ -233,6 +232,6 @@
 </a>
 <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 
-<script src="/js/drobi.js?v=20261201d"></script>
+<script src="/js/drobi.js?v=20261201f"></script>
 </body>
 </html>

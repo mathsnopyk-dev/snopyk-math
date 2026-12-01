@@ -151,36 +151,49 @@
         `<small>Синіх клітинок ${a}·${c} = ${a * c} — це чисельник. Усього клітинок ${b}·${d} = ${b * d} — це знаменник.</small>`;
   });
 
-  /* 4. Ділення: скільки разів другий шматок вміщується в першому */
+  /* 4. Ділення: шоколадка і порції — скільки порцій по 1/d вийде з a/b шоколадки */
   const div = document.getElementById("drib-div");
   if (div) bind(div, (v) => {
-    const { a, b, c, d } = v, L = lcm(b, d), A = (a * L) / b, P = (c * L) / d;
-    const X = 30, W = 560, cw = W / L;
-    let s = `<rect width="620" height="250" rx="20" fill="${C.bg}"/>`;
-    s += text(X, 36, `${a}/${b}`, 20, C.blue, "start");
-    for (let i = 0; i < L; i++)
-      s += `<rect x="${(X + i * cw).toFixed(1)}" y="48" width="${cw.toFixed(1)}" height="50" fill="${i < A ? C.blueFill : C.empty}" stroke="${C.blue}" stroke-width="${L > 24 ? 1 : 2}"/>`;
-    s += `<rect x="${X}" y="48" width="${W}" height="50" fill="none" stroke="${C.ink}" stroke-width="3.5"/>`;
-    s += text(X, 138, `шматки по ${c}/${d}`, 20, C.pinkLine, "start");
+    const { a, b, d } = v, L = lcm(b, d), A = (a * L) / b, P = L / d;
+    const bars = Math.max(1, Math.ceil(A / L)), X = 30, W = 560, cw = W / L, H = 64;
     const full = Math.floor(A / P), rest = A - full * P;
-    for (let k = 0; k < full; k++) {
-      const x = X + k * P * cw, w = P * cw;
-      s += `<rect x="${x.toFixed(1)}" y="150" width="${w.toFixed(1)}" height="50" fill="${C.pink}" stroke="${C.pinkLine}" stroke-width="3"/>`;
-      if (w > 18) s += text(x + w / 2, 183, k + 1, w > 34 ? 22 : 15, C.ink);
+    const CH = "#8b5a2b", CHL = "#a8743f", CHD = "#4a2c12";
+    let s = "";
+    for (let bar = 0; bar < bars; bar++) {
+      const y = 46 + bar * 120;
+      for (let i = 0; i < L; i++) {
+        const k = bar * L + i, x = X + i * cw;
+        if (k < A) {
+          s += `<rect x="${x.toFixed(1)}" y="${y}" width="${cw.toFixed(1)}" height="${H}" fill="${CH}" stroke="${CHD}" stroke-width="2"/>`;
+          if (cw > 14) s += `<rect x="${(x + 5).toFixed(1)}" y="${y + 6}" width="${(cw - 10).toFixed(1)}" height="${H - 12}" rx="3" fill="${CHL}"/>`;
+        } else {
+          s += `<rect x="${x.toFixed(1)}" y="${y}" width="${cw.toFixed(1)}" height="${H}" fill="none" stroke="#9aa6b8" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+        }
+      }
+      for (let g = 0; g < d; g++) {
+        const k = bar * d + g, x = X + g * P * cw, w = P * cw;
+        if (k < full) {
+          s += `<rect x="${(x + 2).toFixed(1)}" y="${y - 6}" width="${(w - 4).toFixed(1)}" height="${H + 12}" rx="6" fill="none" stroke="${C.blue}" stroke-width="4"/>`;
+          s += text((x + w / 2).toFixed(1), y + H + 30, w > 90 ? `${k + 1} порція` : k + 1, w > 90 ? 17 : 16, C.blue);
+        } else if (k === full && rest) {
+          s += `<rect x="${(x + 2).toFixed(1)}" y="${y - 6}" width="${(w - 4).toFixed(1)}" height="${H + 12}" rx="6" fill="none" stroke="${C.pinkLine}" stroke-width="3.5" stroke-dasharray="8 6"/>`;
+          s += text((x + w / 2).toFixed(1), y + H + 30, w > 90 ? `${rest}/${P} порції` : "част.", w > 90 ? 17 : 14, C.pinkLine);
+        }
+      }
     }
-    if (rest) {
-      const x = X + full * P * cw;
-      s += `<rect x="${x.toFixed(1)}" y="150" width="${(rest * cw).toFixed(1)}" height="50" fill="${C.pink}" opacity="0.5"/>`;
-      s += `<rect x="${x.toFixed(1)}" y="150" width="${Math.min(P * cw, X + W - x).toFixed(1)}" height="50" fill="none" stroke="${C.pinkLine}" stroke-width="2.5" stroke-dasharray="6 5"/>`;
-    }
-    s += `<line x1="${X + A * cw}" y1="40" x2="${X + A * cw}" y2="210" stroke="${C.ink}" stroke-width="2" stroke-dasharray="5 5"/>`;
-    div.querySelector("svg").innerHTML = s;
-    const res = nice(A, P);
+    const h = 46 + bars * 120;
+    div.querySelector("svg").setAttribute("viewBox", `0 0 620 ${h}`);
+    div.querySelector("svg").innerHTML = `<rect width="620" height="${h}" rx="20" fill="${C.bg}"/>` + s;
+    const res = nice(A, P), have = b === 1 ? (a === 1 ? "1 шоколадка" : `${a} шоколадки`) : `${a}/${b} шоколадки`;
+    const pw = (n) => (n % 10 === 1 && n % 100 !== 11 ? "порція" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 > 20) ? "порції" : "порцій");
+    const vy = (n) => (pw(n) === "порція" ? "Вийшла" : "Вийшло");
     div.querySelector(".drib-out").innerHTML =
-      `${fr(a, b)} : ${fr(c, d)} = ${res}` +
-      `<small>${rest === 0 ? `Шматок ${c}/${d} вміщується в ${a}/${b} рівно ${A / P} ${A / P === 1 ? "раз" : (A / P) % 10 >= 2 && (A / P) % 10 <= 4 && ((A / P) < 10 || (A / P) > 20) ? "рази" : "разів"}.`
-        : full === 0 ? `Шматок ${c}/${d} більший, тому не вміщується жодного разу повністю — лише ${res} частину.`
-        : `Повністю вміщується ${full} ${full === 1 ? "раз" : full <= 4 ? "рази" : "разів"}, а останній шматок — лише частково. Разом ${res}.`}` +
-      ` Те саме дає правило «перевернути другий дріб і помножити»: ${fr(a, b)} × ${fr(d, c)} = ${niceChain(a * d, b * c)}.</small>`;
+      `${b === 1 ? a : fr(a, b)} : ${fr(1, d)} = ${res}` +
+      `<small>Є ${have}, порція — 1/${d}. ` +
+      (rest === 0 ? `${vy(full)} рівно ${full} ${pw(full)}.`
+        : full === 0 ? `На повну порцію не вистачає: вийшло лише ${nice(rest, P)} порції.`
+        
+        : `${vy(full)} ${full} ${pw(full)} і ще ${nice(rest, P)} порції. Разом ${res}.`) +
+      ` Те саме за правилом: ${b === 1 ? a : fr(a, b)} × ${d} = ${b === 1 ? a * d : niceChain(a * d, b)}.</small>`;
   });
 })();
