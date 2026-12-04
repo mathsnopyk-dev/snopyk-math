@@ -277,7 +277,7 @@
     var pts = tasks.reduce(function (s, t) { return s + (t.kind === "long" ? 0 : maxPts(t)); }, 0);
 
     function intro() {
-      var prev = (data.sims || []).map(function (s, i) { return "<li>Спроба " + (i + 1) + " · " + s.date.split("-").reverse().join(".") + ": <b>" + s.pts + " балів · " + s.pct + "%</b></li>"; }).join("");
+      var prev = (data.sims || []).map(function (s, i) { return "<li>Спроба " + (i + 1) + " · " + s.date.split("-").reverse().join(".") + ": <b>" + s.pts + "</b></li>"; }).join("");
       root.innerHTML = '<div class="intro-sim"><ul>' +
         "<li>" + tasks.length + " " + plural(tasks.length, "завдання", "завдання", "завдань") + " у форматі НМТ, разом " + pts + " " + plural(pts, "бал", "бали", "балів") + ".</li>" +
         "<li>Час – " + min + " хвилин. Таймер не зупиняється, навіть якщо закрити сторінку.</li>" +
@@ -358,7 +358,7 @@
           var cls = r.pct >= 80 ? "" : r.pct >= 50 ? " mid" : " low";
           var msg = r.pct >= 80 ? "Чудово! Тема засвоєна." : r.pct >= 50 ? "Непогано, але переглянь завдання з помилками." : "Варто ще раз повторити теорію й потренуватися.";
           root.querySelector("#sim-res").innerHTML = '<div class="result' + cls + '"><span>' + (auto ? "Час вийшов. " : "") + "Результат симуляції</span><b class=\"big\">" +
-            r.got + " з " + r.max + " балів · " + r.pct + "%</b><span>" + msg + "</span><span>Результат уже бачить викладачка.</span></div>";
+            r.got + " з " + r.max + "</b><span>" + msg + "</span><span>Результат уже бачить викладачка.</span></div>";
           fin.textContent = "Перевірено";
           data.sims = (data.sims || []).concat([{ date: new Date().toISOString().slice(0, 10), pts: r.got + " з " + r.max, pct: r.pct }]);
           ctx.onProgress(r.pct, 100, true);

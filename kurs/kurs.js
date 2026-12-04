@@ -135,7 +135,7 @@
 
   function progressOf(t) {
     if (t.kind === "sim") {
-      return t.score != null ? '<span class="pill pill-score">Найкращий результат ' + t.score + "%" + (t.attempts > 1 ? " · спроб " + t.attempts : "") + "</span>" : "";
+      return t.score != null ? '<span class="pill pill-score">Найкращий результат ' + t.score + (t.attempts > 1 ? " · спроб " + t.attempts : "") + "</span>" : "";
     }
     if (t.kind === "subs" || t.kind === "nmt") {
       var pct = t.total ? Math.round(100 * t.solved / t.total) : 0;
@@ -244,8 +244,8 @@
               var cls, tip, badge = "";
               if (p.sim) {
                 cls = p.tried ? " is-full" : "";
-                tip = (p.tip ? p.tip + ". " : "") + (p.tried ? "Найкращий результат: " + p.best + "%" : "Ще не проходилась");
-                if (p.tried) badge = "<i>" + p.best + "%</i>";
+                tip = (p.tip ? p.tip + ". " : "") + (p.tried ? "Найкращий результат: " + p.best : "Ще не проходилась");
+                if (p.tried) badge = "<i>" + p.best + "</i>";
               } else {
                 cls = p.ok && p.ok === p.n ? " is-full" : p.tried ? " is-started" : "";
                 tip = (p.tip ? p.tip + ". " : "") + (p.tried ? "Розв’язано правильно " + p.ok + " з " + p.n : "Ще не розв’язувалось");

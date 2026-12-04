@@ -108,7 +108,7 @@
     return ["не почато", ""];
   }
   function resultOf(x) {
-    if (x.kind === "sim") return x.score != null ? "<b>" + x.score + "%</b> · спроб " + x.attempts : "—";
+    if (x.kind === "sim") return x.score != null ? "<b>" + esc(x.score) + "</b> · спроб " + x.attempts : "—";
     if (x.kind === "text") return "";
     if (x.total == null) return "";
     return x.solved + " з " + x.total + (x.tried ? " · з 1-ї спроби " + x.first + " з " + x.tried : "");
@@ -136,7 +136,7 @@
     if (!fr || !fr.length) return "";
     return "<h2 class='adm-h2'>Вільна практика з банку <span class='muted'>" + fr.length + "</span></h2><div class='adm-table-wrap'><table class='adm-table'><thead><tr><th>Що</th><th>Результат</th><th>Остання дія</th></tr></thead><tbody>" +
       fr.map(function (x) {
-        return "<tr><td><a href='" + vlink(x.id) + "'>" + esc(freeName(x.id)) + "</a></td><td>" + (x.attempts ? "<b>" + x.best + "%</b> · спроб " + x.attempts : x.tried ? "правильно " + x.ok + " з " + x.tried + " спробуваних" : "відкрив, ще не завершив") + "</td><td>" + fmt(x.last) + "</td></tr>";
+        return "<tr><td><a href='" + vlink(x.id) + "'>" + esc(freeName(x.id)) + "</a></td><td>" + (x.attempts ? "<b>" + esc(x.best) + "</b> · спроб " + x.attempts : x.tried ? "правильно " + x.ok + " з " + x.tried + " спробуваних" : "відкрив, ще не завершив") + "</td><td>" + fmt(x.last) + "</td></tr>";
       }).join("") + "</tbody></table></div>";
   }
   function logHtml(log) {
@@ -145,7 +145,7 @@
         log.map(function (x) {
           var cls = x[6] === "правильно" ? "is-ok" : x[6] === "неправильно" ? "is-late" : x[6] === "частково" ? "is-work" : "";
           return "<tr><td>" + fmt(x[0]) + "</td><td>" + (x[1] && !/^Сторінка/.test(x[1]) ? "<a href='" + vlink(x[1]) + "'>" + esc(/^Б-/.test(x[1]) ? freeName(x[1]) : x[1]) + "</a>" : esc(x[1])) + "</td><td>" + esc(x[3]) + "</td><td>" + esc(x[4]) + "</td><td>" + esc(x[5]) + "</td>" +
-            "<td><span class='adm-st " + cls + "'>" + esc(x[6]) + "</span></td><td>" + esc(x[7]) + "</td><td class='num'>" + esc(x[8]) + "</td></tr>";
+            "<td><span class='adm-st " + cls + "'>" + esc(x[4] === "симуляція: підсумок" ? "результат" : x[6]) + "</span></td><td>" + esc(x[7]) + "</td><td class='num'>" + esc(x[8]) + "</td></tr>";
         }).join("") + "</tbody></table></div>"
         : "<p class='muted'>Учень ще нічого не розв’язував.</p>");
   }
@@ -251,7 +251,7 @@
         "<span class='adm-st is-ok'>з 1-ї спроби: " + cnt.ok + "</span>" + (sim ? "" : "<span class='adm-st is-work'>виправив: " + cnt.fixed + "</span>") +
         "<span class='adm-st is-late'>помилки: " + cnt.bad + "</span>" + (cnt.shown ? "<span class='adm-st is-work'>подивився відповідь: " + cnt.shown + "</span>" : "") +
         "<span class='adm-st'>без відповіді: " + cnt.none + "</span></div>" +
-        (r.sims.length ? "<p class='rv-sims'>Симуляція: " + r.sims.map(function (x) { return fmt(x.d) + " — <b>" + esc(x.pct) + "</b> (" + esc(x.pts) + (x.sec ? ", " + Math.round(x.sec / 60) + " хв" : "") + ")"; }).join("; ") +
+        (r.sims.length ? "<p class='rv-sims'>Симуляція: " + r.sims.map(function (x) { return fmt(x.d) + " — <b>" + esc(x.pts) + "</b>" + (x.sec ? " (" + Math.round(x.sec / 60) + " хв)" : ""); }).join("; ") +
           (r.sims.length > 1 ? "<br><span class='muted small'>Кілька спроб: у кожному завданні видно відповіді з усіх спроб, позначено остання.</span>" : "") + "</p>" : "") +
         "<div class='rv-filter' role='group'><button type='button' class='is-on' data-f='all'>Усі " + r.tasks.length + "</button><button type='button' data-f='bad'>Лише помилки " + (cnt.bad + cnt.fixed + cnt.shown) + "</button><button type='button' data-f='none'>Без відповіді " + cnt.none + "</button></div>";
       $("rv-body").innerHTML = head + "<div class='tr'><div class='cards'>" + r.tasks.map(function (t, i) { return reviewCard(t, i, sim); }).join("") + "</div></div>";
