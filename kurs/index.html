@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css?v=20261129s">
-<link rel="stylesheet" href="/kurs/kurs.css?v=20261125">
+<link rel="stylesheet" href="/kurs/kurs.css?v=20261204">
 <link rel="stylesheet" href="/kurs/trainer.css?v=20261125">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -87,13 +87,19 @@
         <div class="empty-ico" aria-hidden="true">✓</div>
         <p id="empty-txt"></p>
       </div>
+
+      <h2 class="dash-h2" id="bank-h">Банк завдань НМТ і ЗНО</h2>
+      <p class="bank-lead">Завдання минулих років за темами. Відкривай будь-яку тему й розв’язуй скільки хочеш — по 20 завдань за раз.</p>
+      <div class="bank" id="bank" aria-live="polite">
+        <div class="kurs-loading"><span class="spinner" aria-hidden="true"></span><span>Завантажую теми…</span></div>
+      </div>
     </div>
   </section>
 
   <!-- ===== Розв'язування ===== -->
   <section class="kurs-work" id="view-work" hidden>
     <div class="container work-container">
-      <button type="button" class="work-back" id="work-back">← Мої завдання</button>
+      <button type="button" class="work-back" id="work-back">← До кабінету</button>
       <p class="work-src" id="work-src"></p>
       <h1 class="work-title" id="work-title"></h1>
       <p class="work-sub" id="work-sub"></p>
@@ -112,6 +118,6 @@
 </footer>
 
 <script src="/kurs/trainer.js?v=20261125"></script>
-<script src="/kurs/kurs.js?v=20261125"></script>
+<script src="/kurs/kurs.js?v=20261204"></script>
 </body>
 </html>

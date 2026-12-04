@@ -157,3 +157,32 @@ a.task-btn { display: inline-flex; align-items: center; justify-content: center;
 .work-err { background: #fde8e8; color: #b42318; font-weight: 600; padding: var(--space-4); border-radius: var(--radius-md); }
 @media (max-width: 640px) { .work-container { padding-inline: var(--space-3); } }
 .task-err { grid-column: 1 / -1; color: #b42318; font-weight: 600; font-size: 0.85rem; }
+
+/* ---------- Банк завдань (вільна практика) ---------- */
+.bank-lead { color: var(--color-text-muted); margin: calc(-1 * var(--space-2)) 0 var(--space-4); font-size: 0.95rem; line-height: 1.5; }
+.bank { display: grid; gap: var(--space-3); }
+.bank-group { background: #fff; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); overflow: hidden; }
+.bank-group > summary {
+  list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--space-3);
+  padding: var(--space-4) var(--space-5); font-weight: 800; font-size: 1.02rem;
+}
+.bank-group > summary::-webkit-details-marker { display: none; }
+.bank-group > summary::after { content: "▾"; color: var(--color-primary); transition: transform 160ms var(--ease); }
+.bank-group[open] > summary::after { transform: rotate(180deg); }
+.bank-group > summary > span:first-child { flex: 1; }
+.bank-count { font-size: 0.8rem; font-weight: 700; color: var(--color-primary); background: var(--color-primary-tint); border-radius: var(--radius-pill); padding: 3px 10px; }
+.bank-topics { list-style: none; margin: 0; padding: 0 var(--space-5) var(--space-4); display: grid; gap: var(--space-3); }
+.bank-topic { border-top: 1px solid var(--color-border); padding-top: var(--space-3); }
+.bank-name { font-weight: 700; line-height: 1.35; }
+.bank-n { display: inline-block; margin-left: var(--space-2); font-size: 0.8rem; font-weight: 600; color: var(--color-text-muted); }
+.bank-parts { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.bank-part {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px; border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-primary); color: var(--color-primary); font-weight: 700; font-size: 0.85rem; text-decoration: none;
+  transition: background 160ms var(--ease);
+}
+.bank-part:hover { background: var(--color-primary-tint); }
+.bank-part i { font-style: normal; font-size: 0.72rem; background: var(--color-primary-tint); border-radius: var(--radius-pill); padding: 1px 7px; }
+.bank-part.is-started { border-color: var(--color-accent-gold); }
+.bank-part.is-full { border-color: var(--color-success); color: #12794a; }
+.bank-part.is-full i { background: #e3f7ee; }

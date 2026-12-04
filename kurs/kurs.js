@@ -57,6 +57,7 @@
         state.code = code; store(code);
         state.student = res.student;
         renderDash(res.student, res.tasks || []);
+        loadBank();
         route();
         return;
       }
@@ -195,12 +196,52 @@
     });
   });
 
+  /* ---------- Банк завдань (вільна практика) ---------- */
+  function loadBank() {
+    return api({ action: "bank" }).then(function (r) {
+      if (!r.ok) { $("bank").innerHTML = '<p class="work-err">' + esc(ERR[r.error] || ERR.server) + "</p>"; return; }
+      state.bank = r.topics || [];
+      renderBank();
+    });
+  }
+
+  function renderBank() {
+    var ts = state.bank || [], open = state.bankOpen || {};
+    if (!ts.length) { $("bank-h").hidden = true; $("bank").previousElementSibling.hidden = true; $("bank").innerHTML = ""; return; }
+    var groups = [];
+    ts.forEach(function (t) {
+      var g = groups.filter(function (x) { return x.name === t.g; })[0];
+      if (!g) groups.push(g = { name: t.g || "Інше", items: [] });
+      g.items.push(t);
+    });
+    $("bank").innerHTML = groups.map(function (g, gi) {
+      var ok = g.items.reduce(function (s, t) { return s + t.parts.reduce(function (a, p) { return a + p.ok; }, 0); }, 0);
+      return '<details class="bank-group" data-g="' + gi + '"' + (open[gi] ? " open" : "") + ">" +
+        "<summary><span>" + esc(g.name) + '</span><span class="bank-count">' + (ok ? "✓ " + ok + " · " : "") + g.items.length + " " + plural(g.items.length, "тема", "теми", "тем") + "</span></summary>" +
+        '<ul class="bank-topics" role="list">' + g.items.map(function (t) {
+          return '<li class="bank-topic"><div class="bank-name">' + esc(t.t) + '<span class="bank-n">' + t.n + " " + plural(t.n, "завдання", "завдання", "завдань") + "</span></div>" +
+            '<div class="bank-parts">' + t.parts.map(function (p) {
+              var cls = p.ok && p.ok === p.b - p.a + 1 ? " is-full" : p.tried ? " is-started" : "";
+              var tip = p.tried ? "Розв’язано правильно " + p.ok + " з " + (p.b - p.a + 1) : "Ще не розв’язувалось";
+              return '<a class="bank-part' + cls + '" href="#a=' + encodeURIComponent("Б-" + t.c + ":" + p.p) + '" title="' + tip + '">' +
+                (t.parts.length === 1 ? "Почати" : p.a + "–" + p.b) + (p.tried ? "<i>" + p.ok + "</i>" : "") + "</a>";
+            }).join("") + "</div></li>";
+        }).join("") + "</ul></details>";
+    }).join("");
+  }
+
+  $("bank").addEventListener("toggle", function (e) {
+    var d = e.target; if (!d.dataset || d.dataset.g == null) return;
+    state.bankOpen = state.bankOpen || {};
+    state.bankOpen[d.dataset.g] = d.open;
+  }, true);
+
   /* ---------- Розв'язування ---------- */
   function openWork(id) {
     if (state.stop) { state.stop(); state.stop = null; }
     var t = state.tasks.filter(function (x) { return x.id === id; })[0];
     $("work-title").textContent = t ? t.title : "Завдання";
-    $("work-sub").textContent = t && t.deadline ? "Дедлайн: " + fmt(t.deadline) : "";
+    $("work-sub").textContent = t && t.deadline ? "Дедлайн: " + fmt(t.deadline) : /^Б-/.test(id) ? "Банк завдань · вільна практика" : "";
     $("work-body").innerHTML = '<div class="kurs-loading"><span class="spinner" aria-hidden="true"></span><span>Завантажую завдання…</span></div>';
     show("work");
     api({ action: "open", id: id }).then(function (r) {
@@ -222,6 +263,7 @@
     if (state.dirty && state.code) {
       state.dirty = false;
       api({ action: "login" }).then(function (r) { if (r.ok) { state.tasks = r.tasks; renderTasks(); } });
+      loadBank();
     }
   }
   window.addEventListener("hashchange", route);
