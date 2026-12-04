@@ -201,6 +201,7 @@
     return api({ action: "bank" }).then(function (r) {
       if (!r.ok) { $("bank").innerHTML = '<p class="work-err">' + esc(ERR[r.error] || ERR.server) + "</p>"; return; }
       state.bank = r.topics || [];
+      state.pages = r.pages || [];
       renderBank();
     });
   }
@@ -220,7 +221,11 @@
       if (!g) groups.push(g = { name: t.g || "Інше", k: t.k || "tema", items: [] });
       g.items.push(t);
     });
-    $("bank").innerHTML = groups.map(function (g, gi) {
+    var pages = (state.pages || []).map(function (p) {
+      return '<a class="bank-page" href="#p=' + encodeURIComponent(p.k) + '"><span class="bank-page-t">' + esc(p.t) + '</span>' +
+        '<span class="bank-page-d">' + esc(p.d || "Уся сторінка з фільтрами за роками, НМТ/ЗНО і темами") + '</span><span class="bank-page-go" aria-hidden="true">→</span></a>';
+    }).join("");
+    $("bank").innerHTML = pages + groups.map(function (g, gi) {
       var u = BANK_UNIT[g.k] || BANK_UNIT.tema, done = 0;
       g.items.forEach(function (t) { t.parts.forEach(function (p) { done += p.sim ? (p.tried ? 1 : 0) : p.ok; }); });
       return '<details class="bank-group" data-g="' + gi + '"' + (open[gi] ? " open" : "") + ">" +
@@ -270,8 +275,31 @@
     });
   }
 
+  /* Готова HTML-сторінка банку: приходить зі скрипта тільки після входу, показуємо у вікні на всю ширину. */
+  function openPage(k) {
+    if (state.stop) { state.stop(); state.stop = null; }
+    var p = (state.pages || []).filter(function (x) { return x.k === k; })[0];
+    $("view-work").classList.add("is-page");
+    $("work-src").textContent = "";
+    $("work-title").textContent = p ? p.t : "Банк завдань";
+    $("work-sub").textContent = "Банк завдань · вільна практика";
+    $("work-body").innerHTML = '<div class="kurs-loading"><span class="spinner" aria-hidden="true"></span><span>Завантажую сторінку… Вона велика, це може зайняти кілька секунд.</span></div>';
+    show("work");
+    api({ action: "page", k: k }).then(function (r) {
+      if (!r.ok) { $("work-body").innerHTML = '<p class="work-err">' + esc(ERR[r.error] || ERR.server) + "</p>"; return; }
+      var f = document.createElement("iframe");
+      f.className = "page-frame";
+      f.title = r.t || "Банк завдань";
+      f.srcdoc = r.html;
+      $("work-body").innerHTML = "";
+      $("work-body").appendChild(f);
+    });
+  }
+
   function route() {
-    var m = /^#a=(.+)$/.exec(location.hash);
+    var m = /^#a=(.+)$/.exec(location.hash), pm = /^#p=(.+)$/.exec(location.hash);
+    $("view-work").classList.remove("is-page");
+    if (pm && state.code) { openPage(decodeURIComponent(pm[1])); return; }
     if (m && state.code) { openWork(decodeURIComponent(m[1])); return; }
     if (state.stop) { state.stop(); state.stop = null; }
     show("dash");

@@ -188,3 +188,10 @@ a.task-btn { display: inline-flex; align-items: center; justify-content: center;
 .bank-part.is-full i { background: #e3f7ee; }
 .bank-part.is-sim { border-style: dashed; }
 .bank-part.is-sim.is-full { border-style: solid; }
+.bank-page { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--space-3); background: var(--color-primary); color: #fff; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); padding: var(--space-4) var(--space-5); text-decoration: none; }
+.bank-page:hover { filter: brightness(1.08); }
+.bank-page-t { font-weight: 800; flex: 1 1 auto; }
+.bank-page-d { order: 3; flex-basis: 100%; font-size: 0.85rem; opacity: 0.85; }
+.bank-page-go { font-weight: 800; font-size: 1.2rem; }
+.kurs-work.is-page .work-container { max-width: 1280px; }
+.page-frame { display: block; width: 100%; height: calc(100vh - 210px); min-height: 520px; border: 0; border-radius: var(--radius-md); background: #fff; box-shadow: var(--shadow-sm); }
