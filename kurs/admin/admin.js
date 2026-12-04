@@ -368,19 +368,13 @@
     if (sim.length) out.push(sim.length > 1 ? sim.length + " симуляції по " + sim[0][5] : sim[0][5] + " завд. · 60 хв");
     return out.join(" · ");
   }
-  // Посилання на перегляд: сторінка учня в режимі адмінки, відповіді не записуються.
-  function pvLink(code, i) { return "/kurs/?pv=1#a=" + encodeURIComponent("Б-" + code + ":" + i); }
+  // «Відкрити» — увесь тест у новій вкладці, як його бачить учень (відповіді не записуються).
   function opens(x) {
-    var ps = S.free[x.code] || [];
-    if (!ps.length) return "<span class='muted small'>немає в банку</span>";
-    if (ps.length === 1) return "<a class='btn btn-ghost adm-btn t-btn' target='_blank' rel='noopener' href='" + pvLink(x.code, 1) + "'>Відкрити</a>";
-    return "<details class='t-open'><summary class='btn btn-ghost adm-btn t-btn'>Відкрити ▾</summary><ul>" + ps.map(function (p, i) {
-      return "<li><a target='_blank' rel='noopener' href='" + pvLink(x.code, i + 1) + "'>" + esc(/^Підтема|^Симуляція|^Почати/.test(p.l) && p.tip ? p.tip : /^\d/.test(p.l) ? "Завдання № " + p.l : p.l) + "</a> <span class='muted'>· " + p.n + (p.sim ? " завд. · симуляція" : " завд.") + "</span></li>";
-    }).join("") + "</ul></details>";
+    return "<a class='btn btn-ghost adm-btn t-btn' target='_blank' rel='noopener' href='/kurs/?pv=1#a=" + encodeURIComponent("П-" + x.code) + "'>Відкрити</a>";
   }
   function renderTests() {
     var q = low($("tq").value), all = sources(), shown = 0;
-    $("t-sub").textContent = "Відкрити — подивитися тест так, як його бачить учень (відповіді не зберігаються). Нові тести з’являються після «Кабінет → Оновити довідник» у таблиці.";
+    $("t-sub").textContent = "«Відкрити» — тест у новій вкладці так, як його бачить учень (відповіді не зберігаються). Нові тести з’являються після «Кабінет → Оновити довідник» у таблиці.";
     var groups = GROUPS.map(function (g) {
       var items = all.filter(function (x) { return x.code[0] === g.k; });
       var hit = items.filter(function (x) { return !q || low(x.code + " " + x.title + " " + x.tags + " " + x.mine + " " + x.rows.map(function (r) { return r[4]; }).join(" ")).indexOf(q) >= 0; });
