@@ -176,13 +176,49 @@
       return '<details class="theory"' + (data.theory.length === 1 ? " open" : "") + "><summary>Коротко з уроку · " + esc(s.name) + "</summary><ul>" +
         s.th.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></details>";
     }).join("");
-    root.innerHTML = head + theory + '<div class="cards" id="tr-cards"></div>';
+    // Кілька підтем: зліва меню підтем, справа — лише вибрана підтема (її теорія й завдання).
+    var subIds = (data.theory || []).map(function (s) { return s.subId; }).filter(Boolean);
+    var split = subIds.length > 1;
+    if (split) {
+      root.classList.add("tr-has-split");
+      root.innerHTML = head + '<div class="tr-split"><nav class="tr-nav" aria-label="Підтеми"><div class="tr-nav-h">Підтеми</div>' +
+        data.theory.map(function (s, i) {
+          return s.subId ? '<button type="button" class="tr-nav-i" data-sub="' + esc(s.subId) + '"><span class="tr-nav-n">' + esc(s.name) + '</span><span class="tr-nav-c"></span></button>' : "";
+        }).join("") + '<button type="button" class="tr-nav-i tr-nav-all" data-sub="*"><span class="tr-nav-n">Усі підтеми підряд</span><span class="tr-nav-c"></span></button></nav>' +
+        '<div class="tr-main" id="tr-cards"></div></div>';
+    } else root.innerHTML = head + theory + '<div class="cards" id="tr-cards"></div>';
     var cards = root.querySelector("#tr-cards"), lastLvl = "", multi = (data.theory || []).length > 1, lastSub = "";
+    var panes = {};
+    if (split) data.theory.forEach(function (s) {
+      if (!s.subId) return;
+      var p = document.createElement("section"); p.className = "cards tr-pane"; p.dataset.sub = s.subId;
+      p.innerHTML = '<h3 class="sub-h">' + esc(s.name) + "</h3>" + (s.th && s.th.length ? '<details class="theory" open><summary>Коротко з уроку</summary><ul>' +
+        s.th.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></details>" : "");
+      cards.appendChild(p); panes[s.subId] = p;
+    });
+    var SKEY = "snopyk-kurs:sub:" + aid;
+    function pick(id, scroll) {
+      if (id !== "*" && !panes[id]) id = subIds[0];
+      Object.keys(panes).forEach(function (k) { panes[k].hidden = id !== "*" && k !== id; });
+      root.querySelectorAll(".tr-nav-i").forEach(function (b) { b.classList.toggle("is-on", b.dataset.sub === id); b.setAttribute("aria-current", b.dataset.sub === id ? "true" : "false"); });
+      try { sessionStorage.setItem(SKEY, id); } catch (e) {}
+      var on = root.querySelector(".tr-nav-i.is-on");
+      var nav = root.querySelector(".tr-nav");
+      if (on && nav && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2);
+      if (scroll) { var top = root.getBoundingClientRect().top + window.pageYOffset - 70; if (window.pageYOffset > top) window.scrollTo(0, top); }
+    }
+    if (split) root.querySelector(".tr-nav").addEventListener("click", function (e) { var b = e.target.closest(".tr-nav-i"); if (b) pick(b.dataset.sub, true); });
     function upd() {
       var g = tasks.filter(function (t) { return t.kind !== "long"; });
       var ok = g.filter(function (t) { return t.st === "ok"; }).length;
       root.querySelector("#tr-count").textContent = "Розв’язано правильно " + ok + " з " + g.length;
       root.querySelector("#tr-bar").style.width = (g.length ? 100 * ok / g.length : 0) + "%";
+      if (split) root.querySelectorAll(".tr-nav-i").forEach(function (b) {
+        var gs = b.dataset.sub === "*" ? g : g.filter(function (t) { return t.sub === b.dataset.sub; });
+        var o = gs.filter(function (t) { return t.st === "ok"; }).length;
+        b.querySelector(".tr-nav-c").textContent = o ? o + " / " + gs.length : String(gs.length);
+        b.classList.toggle("is-done", gs.length > 0 && o === gs.length);
+      });
       ctx.onProgress(ok, g.length);
     }
     var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
@@ -190,12 +226,16 @@
     }, { threshold: 0.3 }) : null;
     function secs(t) { var s0 = lastAt[t.id] || seen[t.id]; return s0 ? Math.round((Date.now() - s0) / 1000) : ""; }
     tasks.forEach(function (t, i) {
-      if (multi && t.sub && t.sub !== lastSub) {
+      if (split) {
+        if (t.sub !== lastSub) { lastSub = t.sub; lastLvl = ""; }
+        var box = panes[t.sub] || panes[subIds[0]];
+      } else if (multi && t.sub && t.sub !== lastSub) {
         lastSub = t.sub; lastLvl = "";
         var sname = (data.theory.filter(function (s) { return s.subId === t.sub; })[0] || {}).name;
         if (sname) { var hs = document.createElement("h3"); hs.className = "sub-h"; hs.textContent = sname; cards.appendChild(hs); }
       }
-      if (t.lvl && t.lvl !== lastLvl) { lastLvl = t.lvl; var h = document.createElement("div"); h.className = "lvl"; h.textContent = LVL[t.lvl]; cards.appendChild(h); }
+      var dest = split ? box : cards;
+      if (t.lvl && t.lvl !== lastLvl) { lastLvl = t.lvl; var h = document.createElement("div"); h.className = "lvl"; h.textContent = LVL[t.lvl]; dest.appendChild(h); }
       var el = card(t, {
         i: i,
         onCheck: function (el, t, a) {
@@ -221,9 +261,10 @@
           });
         },
       });
-      cards.appendChild(el);
+      dest.appendChild(el);
       if (io) io.observe(el);
     });
+    if (split) { var saved = ""; try { saved = sessionStorage.getItem(SKEY) || ""; } catch (e) {} pick(saved || subIds[0], false); }
     whenMath(function () { math(root); fitOpts(root); });
     upd();
   }

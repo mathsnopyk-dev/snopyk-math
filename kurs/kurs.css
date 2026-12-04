@@ -199,3 +199,4 @@ a.task-btn { display: inline-flex; align-items: center; justify-content: center;
 .kurs-work.is-page #work-src, .kurs-work.is-page #work-title, .kurs-work.is-page #work-sub { display: none; }
 body:has(.kurs-work.is-page:not([hidden])) .kurs-foot { display: none; }
 .page-frame { display: block; width: 100%; height: calc(100vh - 110px); height: calc(100dvh - 110px); min-height: 480px; border: 0; background: transparent; }
+.kurs-work .work-container:has(.tr-has-split) { max-width: 1180px; }

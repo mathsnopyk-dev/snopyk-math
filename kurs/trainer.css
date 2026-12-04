@@ -114,3 +114,29 @@ display:grid;gap:18px;font-size:15px;line-height:1.5;color:var(--ink)}
 .tr .simbar-ask:empty{display:none}
 .tr .simbar .btn.primary.arm{background:#fff;border-color:#fff;color:var(--navy)}
 .tr .opts:not(.long) .o span{overflow-wrap:normal}
+
+/* Кілька підтем: меню зліва (на телефоні — смужка кнопок угорі) */
+.tr .tr-split{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}
+.tr .tr-nav{position:sticky;top:84px;background:var(--sheet);border-radius:16px;box-shadow:0 1px 3px rgba(1,42,94,.08);padding:14px 10px;display:grid;gap:2px;max-height:calc(100vh - 110px);overflow-y:auto}
+.tr .tr-nav-h{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:2px 10px 8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.tr .tr-nav-i{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:10px;min-height:44px;font:700 .9rem/1.3 var(--font);color:var(--navy);cursor:pointer}
+.tr .tr-nav-i:hover{background:var(--paper)}
+.tr .tr-nav-i.is-on{background:var(--accent);color:#fff}
+.tr .tr-nav-c{flex:none;font-size:.78rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.tr .tr-nav-i.is-on .tr-nav-c{color:rgba(255,255,255,.85)}
+.tr .tr-nav-i.is-done .tr-nav-c{color:var(--ok)}
+.tr .tr-nav-i.is-done .tr-nav-c::before{content:"✓ "}
+.tr .tr-nav-i.is-on.is-done .tr-nav-c{color:#fff}
+.tr .tr-nav-all{border-top:1px solid var(--line);border-radius:0 0 10px 10px;margin-top:4px;font-weight:600;color:var(--muted)}
+.tr .tr-main{display:grid;gap:22px;min-width:0}
+.tr .tr-pane[hidden]{display:none}
+.tr .tr-pane .sub-h{margin:0;font-size:1.25rem}
+@media (max-width:860px){
+.tr .tr-split{grid-template-columns:minmax(0,1fr);gap:14px}
+.tr .tr-nav{position:sticky;top:64px;z-index:3;display:flex;overflow-x:auto;max-height:none;padding:8px;gap:6px;scrollbar-width:none;border-radius:14px}
+.tr .tr-nav::-webkit-scrollbar{display:none}
+.tr .tr-nav-h{display:none}
+.tr .tr-nav-i{flex:none;width:auto;max-width:240px;background:var(--paper);border-radius:999px;padding:8px 14px;font-size:.85rem}
+.tr .tr-nav-i .tr-nav-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr .tr-nav-all{border-top:0;margin-top:0;border-radius:999px}
+}
