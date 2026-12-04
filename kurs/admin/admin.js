@@ -31,7 +31,7 @@
       .then(function (r) { return r.json(); }).catch(function () { return { ok: false, error: "network" }; });
   }
   function show(v) {
-    ["login", "list", "student", "review", "loading"].forEach(function (x) { $("view-" + x).hidden = x !== v; });
+    ["login", "list", "tests", "student", "review", "loading"].forEach(function (x) { $("view-" + x).hidden = x !== v; });
     $("logout").hidden = v === "login" || v === "loading";
   }
 
@@ -63,6 +63,7 @@
     S.students = r.students || []; S.ref = r.ref || []; S.sec = r.sections || {};
     renderStudents();
     fillLists();
+    renderTests();
   }
   function reloadOverview() { return api({ action: "overview" }).then(function (r) { if (r.ok) setOverview(r); }); }
 
@@ -339,6 +340,68 @@
     });
   });
 
+  /* ---------- Усі тести (каталог довідника) ---------- */
+  var GROUPS = [
+    { k: "У", name: "Уроки річного курсу", hint: "тренажери: підтеми, завдання НМТ і ЗНО, симуляції" },
+    { k: "Т", name: "Теми НМТ і ЗНО", hint: "усі завдання минулих років за темою" },
+    { k: "Н", name: "Повні тести НМТ минулих років", hint: "22 завдання · 60 хв" },
+    { k: "С", name: "Тренувальні симуляції НМТ", hint: "22 завдання · 60 хв" },
+  ];
+  function sources() {
+    var map = {}, list = [];
+    S.ref.forEach(function (r) {
+      var x = map[r[0]];
+      if (!x) { x = map[r[0]] = { code: r[0], title: r[1], tags: r[6] || "", mine: r[7] || "", rows: [] }; list.push(x); }
+      x.rows.push(r);
+    });
+    return list;
+  }
+  function inside(x) {
+    var subs = x.rows.filter(function (r) { return r[2] === S.sec.subs; });
+    var nmt = x.rows.filter(function (r) { return r[2] === S.sec.nmt; });
+    var sim = x.rows.filter(function (r) { return r[2] === S.sec.sim; });
+    var sum = function (a) { return a.reduce(function (s, r) { return s + Number(r[5] || 0); }, 0); };
+    var out = [];
+    if (subs.length) out.push(subs.length + " підтем · " + sum(subs) + " завд.");
+    if (nmt.length) out.push((x.code[0] === "Т" ? "" : "НМТ і ЗНО: ") + sum(nmt) + " завд.");
+    if (sim.length) out.push(sim.length > 1 ? sim.length + " симуляції по " + sim[0][5] : sim[0][5] + " завд. · 60 хв");
+    return out.join(" · ");
+  }
+  function details(x) {
+    var subs = x.rows.filter(function (r) { return r[2] === S.sec.subs; });
+    if (!subs.length) return "";
+    return "<details class='t-more'><summary>підтеми</summary><ol>" + subs.map(function (r) {
+      return "<li>" + esc(r[4]) + " <span class='muted'>· " + r[5] + "</span></li>";
+    }).join("") + "</ol></details>";
+  }
+  function renderTests() {
+    var q = low($("tq").value), all = sources(), shown = 0;
+    $("t-sub").textContent = all.length + " джерел у довіднику. Нові з’являються після «Кабінет → Оновити довідник» у таблиці.";
+    var html = GROUPS.map(function (g) {
+      var items = all.filter(function (x) { return x.code[0] === g.k; });
+      var hit = items.filter(function (x) { return !q || low(x.code + " " + x.title + " " + x.tags + " " + x.mine + " " + x.rows.map(function (r) { return r[4]; }).join(" ")).indexOf(q) >= 0; });
+      if (!hit.length) return "";
+      shown += hit.length;
+      return "<details class='t-group'" + (q ? " open" : "") + "><summary><span class='t-gname'>" + esc(g.name) + "</span> <span class='adm-st'>" + (q ? hit.length + " з " : "") + items.length + "</span> <span class='muted small'>" + esc(g.hint) + "</span></summary>" +
+        "<div class='adm-table-wrap'><table class='adm-table'><thead><tr><th>Код</th><th>Назва</th><th>Що всередині</th><th></th></tr></thead><tbody>" +
+        hit.map(function (x) {
+          return "<tr><td><code>" + esc(x.code) + "</code></td><td><b>" + esc(x.title) + "</b>" + (x.mine ? "<div class='muted small'>" + esc(x.mine) + "</div>" : "") + details(x) + "</td><td>" + esc(inside(x)) + "</td>" +
+            "<td class='num'><button type='button' class='btn btn-ghost adm-btn t-as' data-code='" + esc(x.code) + "'>Призначити</button></td></tr>";
+        }).join("") + "</tbody></table></div></details>";
+    }).join("");
+    $("t-body").innerHTML = html || "<p class='muted'>Нічого не знайдено.</p>";
+  }
+  $("tq").addEventListener("input", renderTests);
+  $("t-assign").addEventListener("click", function () { openAssign(""); });
+  $("t-body").addEventListener("click", function (e) {
+    var b = e.target.closest(".t-as"); if (!b) return;
+    var x = refFor(b.getAttribute("data-code"))[0]; if (!x) return;
+    openAssign("");
+    $("a-src").value = x[0] + " — " + x[1];
+    onSrc();
+    $("a-to").focus();
+  });
+
   /* ---------- Новий учень ---------- */
   $("add-student-btn").addEventListener("click", function () {
     $("student-form").reset(); $("s-err").hidden = true; $("s-ok").hidden = true; $("s-btn").hidden = false;
@@ -365,8 +428,10 @@
     var v = /^#v=([^|]+)\|(.+)$/.exec(location.hash);
     if (v) return openReview(decodeURIComponent(v[1]), decodeURIComponent(v[2]));
     var m = /^#s=(.+)$/.exec(location.hash);
-    if (m) openStudent(decodeURIComponent(m[1]));
-    else { S.cur = null; show("list"); }
+    if (m) return openStudent(decodeURIComponent(m[1]));
+    S.cur = null;
+    show(location.hash === "#t" ? "tests" : "list");
+    [].forEach.call(document.querySelectorAll(".adm-tabs a"), function (a) { a.classList.toggle("is-on", a.getAttribute("data-tab") === (location.hash === "#t" ? "tests" : "list")); });
   }
   window.addEventListener("hashchange", route);
 

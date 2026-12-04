@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/style.css?v=20261129s">
 <link rel="stylesheet" href="/kurs/kurs.css?v=20261204e">
 <link rel="stylesheet" href="/kurs/trainer.css?v=20261125">
-<link rel="stylesheet" href="/kurs/admin/admin.css?v=20261204b">
+<link rel="stylesheet" href="/kurs/admin/admin.css?v=20261204c">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
@@ -48,6 +48,7 @@
 
   <section id="view-list" hidden>
     <div class="container adm-wrap">
+      <nav class="adm-tabs" aria-label="Розділи адмінки"><a href="#" data-tab="list">Учні</a><a href="#t" data-tab="tests">Усі тести</a></nav>
       <div class="adm-top">
         <h1 class="adm-h1">Учні</h1>
         <div class="adm-actions">
@@ -57,6 +58,18 @@
       </div>
       <label class="adm-search"><input id="q" type="search" placeholder="Пошук за ім’ям або програмою"></label>
       <div class="adm-table-wrap"><table class="adm-table" id="students"></table></div>
+    </div>
+  </section>
+
+  <section id="view-tests" hidden>
+    <div class="container adm-wrap">
+      <nav class="adm-tabs" aria-label="Розділи адмінки"><a href="#" data-tab="list">Учні</a><a href="#t" data-tab="tests">Усі тести</a></nav>
+      <div class="adm-top">
+        <div><h1 class="adm-h1">Усі тести</h1><p class="adm-sub" id="t-sub"></p></div>
+        <div class="adm-actions"><button type="button" class="btn btn-primary adm-btn" id="t-assign">Призначити завдання</button></div>
+      </div>
+      <label class="adm-search"><input id="tq" type="search" placeholder="Пошук: код, назва або тег (напр. «логарифм», «2025», «У24»)"></label>
+      <div id="t-body"></div>
     </div>
   </section>
 
@@ -126,6 +139,6 @@
   </form>
 </dialog>
 
-<script src="/kurs/admin/admin.js?v=20261204b"></script>
+<script src="/kurs/admin/admin.js?v=20261204c"></script>
 </body>
 </html>
