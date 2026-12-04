@@ -205,26 +205,41 @@
     });
   }
 
+  var BANK_UNIT = { tema: ["тема", "теми", "тем"], urok: ["урок", "уроки", "уроків"], nmt: ["тест", "тести", "тестів"], sim: ["симуляція", "симуляції", "симуляцій"] };
+  function bankInfo(t) {
+    if (t.k === "urok") return t.parts.filter(function (p) { return /^Підтема/.test(p.l); }).length + " " + plural(t.parts.filter(function (p) { return /^Підтема/.test(p.l); }).length, "підтема", "підтеми", "підтем");
+    if (t.k === "nmt" || t.k === "sim") return t.parts[0].n + " " + plural(t.parts[0].n, "завдання", "завдання", "завдань") + " · " + (t.m || 60) + " хв";
+    return t.n + " " + plural(t.n, "завдання", "завдання", "завдань");
+  }
   function renderBank() {
     var ts = state.bank || [], open = state.bankOpen || {};
     if (!ts.length) { $("bank-h").hidden = true; $("bank").previousElementSibling.hidden = true; $("bank").innerHTML = ""; return; }
     var groups = [];
     ts.forEach(function (t) {
       var g = groups.filter(function (x) { return x.name === t.g; })[0];
-      if (!g) groups.push(g = { name: t.g || "Інше", items: [] });
+      if (!g) groups.push(g = { name: t.g || "Інше", k: t.k || "tema", items: [] });
       g.items.push(t);
     });
     $("bank").innerHTML = groups.map(function (g, gi) {
-      var ok = g.items.reduce(function (s, t) { return s + t.parts.reduce(function (a, p) { return a + p.ok; }, 0); }, 0);
+      var u = BANK_UNIT[g.k] || BANK_UNIT.tema, done = 0;
+      g.items.forEach(function (t) { t.parts.forEach(function (p) { done += p.sim ? (p.tried ? 1 : 0) : p.ok; }); });
       return '<details class="bank-group" data-g="' + gi + '"' + (open[gi] ? " open" : "") + ">" +
-        "<summary><span>" + esc(g.name) + '</span><span class="bank-count">' + (ok ? "✓ " + ok + " · " : "") + g.items.length + " " + plural(g.items.length, "тема", "теми", "тем") + "</span></summary>" +
+        "<summary><span>" + esc(g.name) + '</span><span class="bank-count">' + (done ? "✓ " + done + " · " : "") + g.items.length + " " + plural(g.items.length, u[0], u[1], u[2]) + "</span></summary>" +
         '<ul class="bank-topics" role="list">' + g.items.map(function (t) {
-          return '<li class="bank-topic"><div class="bank-name">' + esc(t.t) + '<span class="bank-n">' + t.n + " " + plural(t.n, "завдання", "завдання", "завдань") + "</span></div>" +
+          return '<li class="bank-topic"><div class="bank-name">' + esc(t.t) + '<span class="bank-n">' + bankInfo(t) + "</span></div>" +
             '<div class="bank-parts">' + t.parts.map(function (p) {
-              var cls = p.ok && p.ok === p.b - p.a + 1 ? " is-full" : p.tried ? " is-started" : "";
-              var tip = p.tried ? "Розв’язано правильно " + p.ok + " з " + (p.b - p.a + 1) : "Ще не розв’язувалось";
-              return '<a class="bank-part' + cls + '" href="#a=' + encodeURIComponent("Б-" + t.c + ":" + p.p) + '" title="' + tip + '">' +
-                (t.parts.length === 1 ? "Почати" : p.a + "–" + p.b) + (p.tried ? "<i>" + p.ok + "</i>" : "") + "</a>";
+              var cls, tip, badge = "";
+              if (p.sim) {
+                cls = p.tried ? " is-full" : "";
+                tip = (p.tip ? p.tip + ". " : "") + (p.tried ? "Найкращий результат: " + p.best + "%" : "Ще не проходилась");
+                if (p.tried) badge = "<i>" + p.best + "%</i>";
+              } else {
+                cls = p.ok && p.ok === p.n ? " is-full" : p.tried ? " is-started" : "";
+                tip = (p.tip ? p.tip + ". " : "") + (p.tried ? "Розв’язано правильно " + p.ok + " з " + p.n : "Ще не розв’язувалось");
+                if (p.tried) badge = "<i>" + p.ok + "</i>";
+              }
+              return '<a class="bank-part' + cls + (p.sim ? " is-sim" : "") + '" href="#a=' + encodeURIComponent("Б-" + t.c + ":" + p.p) + '" title="' + esc(tip) + '">' +
+                esc(p.l) + badge + "</a>";
             }).join("") + "</div></li>";
         }).join("") + "</ul></details>";
     }).join("");

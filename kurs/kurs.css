@@ -186,3 +186,5 @@ a.task-btn { display: inline-flex; align-items: center; justify-content: center;
 .bank-part.is-started { border-color: var(--color-accent-gold); }
 .bank-part.is-full { border-color: var(--color-success); color: #12794a; }
 .bank-part.is-full i { background: #e3f7ee; }
+.bank-part.is-sim { border-style: dashed; }
+.bank-part.is-sim.is-full { border-style: solid; }
