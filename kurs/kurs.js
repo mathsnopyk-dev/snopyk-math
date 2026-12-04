@@ -14,6 +14,11 @@
   var $ = function (id) { return document.getElementById(id); };
   var state = { code: "", student: null, tasks: [], filter: "todo", stop: null };
 
+  // Перегляд з адмінки: /kurs/?pv=1#a=Б-<код>:<частина> — відкриває завдання з кодом адмінки, нічого не записує.
+  var PV = new URLSearchParams(location.search).get("pv") === "1" ? (function () {
+    try { return localStorage.getItem("snopyk-kurs:admin") || ""; } catch (e) { return ""; }
+  })() : "";
+
   function store(v) {
     try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {}
   }
@@ -21,13 +26,14 @@
 
   function show(view) {
     ["login", "dash", "work", "loading"].forEach(function (v) { $("view-" + v).hidden = v !== view; });
-    $("logout").hidden = view === "login" || view === "loading";
+    $("logout").hidden = !!PV || view === "login" || view === "loading";
     window.scrollTo(0, 0);
   }
 
   function api(body) {
     if (!API_URL) return Promise.resolve({ ok: false, error: "no_api" });
-    if (state.code && !body.code) body.code = state.code;
+    if (PV) { body.admin = PV; body.preview = 1; }
+    else if (state.code && !body.code) body.code = state.code;
     return fetch(API_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" }, // без preflight для Apps Script
@@ -263,7 +269,7 @@
     if (state.stop) { state.stop(); state.stop = null; }
     var t = state.tasks.filter(function (x) { return x.id === id; })[0];
     $("work-title").textContent = t ? t.title : "Завдання";
-    $("work-sub").textContent = t && t.deadline ? "Дедлайн: " + fmt(t.deadline) : /^Б-/.test(id) ? "Банк завдань · вільна практика" : "";
+    $("work-sub").textContent = PV ? "Перегляд з адмінки · відповіді не зберігаються" : t && t.deadline ? "Дедлайн: " + fmt(t.deadline) : /^Б-/.test(id) ? "Банк завдань · вільна практика" : "";
     $("work-body").innerHTML = '<div class="kurs-loading"><span class="spinner" aria-hidden="true"></span><span>Завантажую завдання…</span></div>';
     show("work");
     api({ action: "open", id: id }).then(function (r) {
@@ -271,7 +277,7 @@
       $("work-title").textContent = r.a.title;
       $("work-src").textContent = r.srcTitle || "";
       state.stop = window.KursTrainer.render($("work-body"), r, {
-        api: api, code: state.code,
+        api: api, code: PV ? "admin-preview" : state.code,
         onProgress: function () { state.dirty = true; },
       });
     });
@@ -314,12 +320,19 @@
     }
   }
   window.addEventListener("hashchange", route);
-  $("work-back").addEventListener("click", function () {
+  $("work-back").addEventListener("click", function (e) {
+    if (PV) { e.preventDefault(); location.href = "/kurs/admin/#t"; return; }
     location.hash = "";
   });
 
   $("year").textContent = new Date().getFullYear();
 
+  if (PV) {
+    $("work-back").textContent = "← До всіх тестів";
+    state.code = "admin-preview"; // лише позначка «увійшли»; у запити йде код адмінки (див. api)
+    if (/^#a=/.test(location.hash)) route(); else location.href = "/kurs/admin/#t";
+    return;
+  }
   var saved = stored();
   if (saved) { show("loading"); login(saved, true); }
   else show("login");

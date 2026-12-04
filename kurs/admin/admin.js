@@ -9,7 +9,7 @@
 
   var KEY = "snopyk-kurs:admin";
   var $ = function (id) { return document.getElementById(id); };
-  var S = { code: "", students: [], ref: [], sec: {}, cur: null };
+  var S = { code: "", students: [], ref: [], sec: {}, free: {}, cur: null };
 
   function store(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
   function stored() { try { return localStorage.getItem(KEY) || ""; } catch (e) { return ""; } }
@@ -61,6 +61,7 @@
 
   function setOverview(r) {
     S.students = r.students || []; S.ref = r.ref || []; S.sec = r.sections || {};
+    S.free = {}; (r.free || []).forEach(function (x) { S.free[x.c] = x.p; });
     renderStudents();
     fillLists();
     renderTests();
@@ -367,17 +368,20 @@
     if (sim.length) out.push(sim.length > 1 ? sim.length + " симуляції по " + sim[0][5] : sim[0][5] + " завд. · 60 хв");
     return out.join(" · ");
   }
-  function details(x) {
-    var subs = x.rows.filter(function (r) { return r[2] === S.sec.subs; });
-    if (!subs.length) return "";
-    return "<details class='t-more'><summary>підтеми</summary><ol>" + subs.map(function (r) {
-      return "<li>" + esc(r[4]) + " <span class='muted'>· " + r[5] + "</span></li>";
-    }).join("") + "</ol></details>";
+  // Посилання на перегляд: сторінка учня в режимі адмінки, відповіді не записуються.
+  function pvLink(code, i) { return "/kurs/?pv=1#a=" + encodeURIComponent("Б-" + code + ":" + i); }
+  function opens(x) {
+    var ps = S.free[x.code] || [];
+    if (!ps.length) return "<span class='muted small'>немає в банку</span>";
+    if (ps.length === 1) return "<a class='btn btn-ghost adm-btn t-btn' target='_blank' rel='noopener' href='" + pvLink(x.code, 1) + "'>Відкрити</a>";
+    return "<details class='t-open'><summary class='btn btn-ghost adm-btn t-btn'>Відкрити ▾</summary><ul>" + ps.map(function (p, i) {
+      return "<li><a target='_blank' rel='noopener' href='" + pvLink(x.code, i + 1) + "'>" + esc(/^Підтема|^Симуляція|^Почати/.test(p.l) && p.tip ? p.tip : /^\d/.test(p.l) ? "Завдання № " + p.l : p.l) + "</a> <span class='muted'>· " + p.n + (p.sim ? " завд. · симуляція" : " завд.") + "</span></li>";
+    }).join("") + "</ul></details>";
   }
   function renderTests() {
     var q = low($("tq").value), all = sources(), shown = 0;
-    $("t-sub").textContent = all.length + " джерел у довіднику. Нові з’являються після «Кабінет → Оновити довідник» у таблиці.";
-    var html = GROUPS.map(function (g) {
+    $("t-sub").textContent = "Відкрити — подивитися тест так, як його бачить учень (відповіді не зберігаються). Нові тести з’являються після «Кабінет → Оновити довідник» у таблиці.";
+    var groups = GROUPS.map(function (g) {
       var items = all.filter(function (x) { return x.code[0] === g.k; });
       var hit = items.filter(function (x) { return !q || low(x.code + " " + x.title + " " + x.tags + " " + x.mine + " " + x.rows.map(function (r) { return r[4]; }).join(" ")).indexOf(q) >= 0; });
       if (!hit.length) return "";
@@ -385,11 +389,12 @@
       return "<details class='t-group'" + (q ? " open" : "") + "><summary><span class='t-gname'>" + esc(g.name) + "</span> <span class='adm-st'>" + (q ? hit.length + " з " : "") + items.length + "</span> <span class='muted small'>" + esc(g.hint) + "</span></summary>" +
         "<div class='adm-table-wrap'><table class='adm-table'><thead><tr><th>Код</th><th>Назва</th><th>Що всередині</th><th></th></tr></thead><tbody>" +
         hit.map(function (x) {
-          return "<tr><td><code>" + esc(x.code) + "</code></td><td><b>" + esc(x.title) + "</b>" + (x.mine ? "<div class='muted small'>" + esc(x.mine) + "</div>" : "") + details(x) + "</td><td>" + esc(inside(x)) + "</td>" +
-            "<td class='num'><button type='button' class='btn btn-ghost adm-btn t-as' data-code='" + esc(x.code) + "'>Призначити</button></td></tr>";
+          return "<tr><td><code>" + esc(x.code) + "</code></td><td><b>" + esc(x.title) + "</b>" + (x.mine ? "<div class='muted small'>" + esc(x.mine) + "</div>" : "") + "</td><td>" + esc(inside(x)) + "</td>" +
+            "<td class='t-acts'>" + opens(x) + "<button type='button' class='btn btn-ghost adm-btn t-btn t-as' data-code='" + esc(x.code) + "'>Призначити</button></td></tr>";
         }).join("") + "</tbody></table></div></details>";
     }).join("");
-    $("t-body").innerHTML = html || "<p class='muted'>Нічого не знайдено.</p>";
+    $("t-body").innerHTML = groups ? "<details class='t-folder' open><summary><span class='t-ficon' aria-hidden='true'></span><span class='t-fname'>Річний курс НМТ</span> <span class='adm-st'>" + (q ? shown + " з " : "") + all.length + "</span></summary><div class='t-fbody'>" + groups + "</div></details>"
+      : "<p class='muted'>Нічого не знайдено.</p>";
   }
   $("tq").addEventListener("input", renderTests);
   $("t-assign").addEventListener("click", function () { openAssign(""); });
