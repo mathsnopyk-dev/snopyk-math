@@ -1,0 +1,50 @@
+/* Адмінка кабінету: таблиці учнів, призначень і журналу дій */
+.adm-badge { font-size: 0.7rem; font-weight: 700; color: var(--color-primary); background: var(--color-primary-tint); border-radius: var(--radius-pill); padding: 2px 8px; margin-left: 6px; vertical-align: middle; }
+.adm-wrap { max-width: 1180px; padding-top: var(--space-5); padding-bottom: var(--space-8); }
+.adm-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); }
+.adm-h1 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; margin: 0; }
+.adm-h2 { font-size: 1.15rem; font-weight: 800; margin: var(--space-6) 0 var(--space-3); }
+.adm-sub { margin: 4px 0 0; color: var(--color-text-muted); }
+.adm-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.adm-btn { min-height: 44px; padding: 10px 18px; font-size: 0.92rem; }
+.btn-ghost { background: #fff; color: var(--color-primary); border: 1.5px solid var(--color-primary); }
+.adm-search input { width: 100%; max-width: 420px; min-height: 44px; border: 1.5px solid var(--color-border); border-radius: var(--radius-md); padding: 8px 14px; font: inherit; margin-bottom: var(--space-3); background: #fff; }
+.adm-table-wrap { overflow-x: auto; background: #fff; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
+.adm-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.adm-table th { text-align: left; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-muted); font-weight: 700; padding: 12px 14px; border-bottom: 1px solid var(--color-border); white-space: nowrap; }
+.adm-table td { padding: 11px 14px; border-bottom: 1px solid var(--color-border); vertical-align: top; }
+.adm-table tbody tr:last-child td { border-bottom: 0; }
+.adm-table tbody tr[data-name] { cursor: pointer; }
+.adm-table tbody tr[data-name]:hover { background: var(--color-bg-alt); }
+.adm-table a { color: var(--color-primary); font-weight: 700; text-decoration: none; }
+.adm-table code, .adm-sub code, .adm-ok code { font-size: 0.85em; background: var(--color-bg-alt); border-radius: 6px; padding: 2px 6px; }
+.adm-table .num { text-align: right; white-space: nowrap; }
+.adm-table td.is-late { color: var(--color-danger); font-weight: 700; }
+.adm-table tr.is-off td { color: var(--color-text-muted); }
+.adm-log { max-height: 70vh; overflow-y: auto; }
+.adm-log th { position: sticky; top: 0; background: #fff; }
+.muted { color: var(--color-text-muted); }
+.small { font-size: 0.8rem; margin-top: 2px; }
+.adm-tag { font-size: 0.72rem; background: #fdecec; color: var(--color-danger); border-radius: var(--radius-pill); padding: 2px 8px; }
+.adm-st { display: inline-block; font-size: 0.78rem; font-weight: 700; border-radius: var(--radius-pill); padding: 3px 10px; background: var(--color-bg-alt); color: var(--color-text-muted); white-space: nowrap; }
+.adm-st.is-ok { background: #e3f7ee; color: #12794a; }
+.adm-st.is-late { background: #fdecec; color: #b42318; }
+.adm-st.is-work { background: #fff4e0; color: #8a5a00; }
+.adm-x { border: 0; background: none; color: var(--color-text-muted); font-size: 1rem; cursor: pointer; min-width: 36px; min-height: 36px; border-radius: 8px; }
+.adm-x:hover { background: #fdecec; color: var(--color-danger); }
+.adm-dlg { border: 0; border-radius: var(--radius-lg, 20px); padding: 0; width: min(640px, calc(100vw - 24px)); box-shadow: 0 24px 60px rgba(1, 42, 94, 0.25); }
+.adm-dlg::backdrop { background: rgba(11, 27, 51, 0.45); }
+.adm-form { padding: var(--space-5); display: grid; gap: var(--space-3); }
+.adm-form h2 { margin: 0 0 var(--space-2); font-size: 1.3rem; font-weight: 800; }
+.adm-form .field { display: grid; gap: 6px; font-size: 0.85rem; font-weight: 700; }
+.adm-form .field small { font-weight: 500; color: var(--color-text-muted); }
+.adm-form input, .adm-form select { min-height: 44px; border: 1.5px solid var(--color-border); border-radius: var(--radius-md); padding: 8px 12px; font: 500 0.95rem var(--font-base); background: #fff; color: var(--color-text); width: 100%; }
+.adm-form input:disabled { background: var(--color-bg-alt); }
+.adm-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+@media (max-width: 560px) { .adm-row { grid-template-columns: 1fr; } }
+.adm-dlg-btns { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-2); }
+.adm-ok { background: #e3f7ee; color: #12794a; border-radius: var(--radius-md); padding: 12px 14px; margin: 0; line-height: 1.6; }
+.adm-form .field { margin: 0; }
+.adm-form .field input { text-transform: none; letter-spacing: normal; font-size: 0.95rem; font-weight: 500; }
+.adm-dlg [hidden] { display: none !important; }
+.adm-form .field input { text-align: left; padding: 8px 12px; border-width: 1.5px; background: #fff; }
