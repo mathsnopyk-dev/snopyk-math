@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Особистий кабінет — snopyk.math</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=20261129s">
+<link rel="stylesheet" href="/kurs/kurs.css?v=20261125">
+<link rel="stylesheet" href="/kurs/trainer.css?v=20261125">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body class="kurs-page">
+
+<header class="site-header kurs-header">
+  <div class="container header-inner">
+    <a href="/" class="logo" aria-label="snopyk.math — на головну">
+      <span class="logo-mark" aria-hidden="true">S</span>
+      <span class="logo-text">snopyk<span class="logo-dot">.</span>math</span>
+    </a>
+    <button type="button" class="kurs-logout" id="logout" hidden>Вийти</button>
+  </div>
+</header>
+
+<main id="main" class="kurs-main">
+
+  <!-- ===== Вхід ===== -->
+  <section class="kurs-login" id="view-login" hidden>
+    <div class="login-card">
+      <p class="section-eyebrow">Особистий кабінет</p>
+      <h1 class="login-title">Вхід для учнів</h1>
+      <p class="login-lead">Введи особистий код, який дала тобі викладачка. Код складається з 8 латинських літер і цифр, наприклад K7M2-QX9P.</p>
+      <form id="login-form" novalidate>
+        <label class="field">
+          <span>Твій код</span>
+          <input id="code" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters"
+                 spellcheck="false" maxlength="12" placeholder="XXXX-XXXX" required>
+        </label>
+        <p class="form-err" id="login-err" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block" id="login-btn">Увійти</button>
+      </form>
+      <p class="login-help">Немає коду або забув? Напиши в <a href="https://t.me/snopyk_math_manager1" target="_blank" rel="noopener">Telegram</a>.</p>
+    </div>
+  </section>
+
+  <!-- ===== Кабінет ===== -->
+  <section class="kurs-dash" id="view-dash" hidden>
+    <div class="container dash-container">
+      <div class="dash-hello">
+        <div>
+          <p class="section-eyebrow" id="dash-program">Учень</p>
+          <h1 class="dash-title">Привіт, <span id="dash-name"></span>!</h1>
+          <p class="dash-lead" id="dash-lead"></p>
+        </div>
+        <div class="ring" id="ring" role="img" aria-label="">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="50" class="ring-bg"/>
+            <circle cx="60" cy="60" r="50" class="ring-fg" id="ring-fg"/>
+          </svg>
+          <div class="ring-txt"><b id="ring-pct">0%</b><span>виконано</span></div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b id="st-all">0</b><span>призначено</span></div>
+        <div class="stat stat-ok"><b id="st-done">0</b><span>виконано</span></div>
+        <div class="stat stat-late"><b id="st-late">0</b><span>прострочено</span></div>
+      </div>
+
+      <h2 class="dash-h2">Мої завдання</h2>
+      <div class="filters" role="tablist" aria-label="Фільтр завдань">
+        <button type="button" class="chip" role="tab" data-f="todo" aria-selected="true">До виконання <span id="f-todo"></span></button>
+        <button type="button" class="chip" role="tab" data-f="done" aria-selected="false">Виконані <span id="f-done"></span></button>
+        <button type="button" class="chip" role="tab" data-f="all" aria-selected="false">Усі</button>
+      </div>
+      <ul class="tasks" id="tasks" role="list"></ul>
+      <div class="empty" id="empty" hidden>
+        <div class="empty-ico" aria-hidden="true">✓</div>
+        <p id="empty-txt"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Розв'язування ===== -->
+  <section class="kurs-work" id="view-work" hidden>
+    <div class="container work-container">
+      <button type="button" class="work-back" id="work-back">← Мої завдання</button>
+      <p class="work-src" id="work-src"></p>
+      <h1 class="work-title" id="work-title"></h1>
+      <p class="work-sub" id="work-sub"></p>
+      <div class="tr" id="work-body"></div>
+    </div>
+  </section>
+
+  <div class="kurs-loading" id="view-loading">
+    <span class="spinner" aria-hidden="true"></span>
+    <span>Завантаження…</span>
+  </div>
+</main>
+
+<footer class="kurs-foot">
+  <div class="container">© <span id="year">2026</span> snopyk.math — онлайн-школа математики · <a href="/privacy">Політика конфіденційності</a></div>
+</footer>
+
+<script src="/kurs/trainer.js?v=20261125"></script>
+<script src="/kurs/kurs.js?v=20261125"></script>
+</body>
+</html>
