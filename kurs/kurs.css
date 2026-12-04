@@ -193,5 +193,9 @@ a.task-btn { display: inline-flex; align-items: center; justify-content: center;
 .bank-page-t { font-weight: 800; flex: 1 1 auto; }
 .bank-page-d { order: 3; flex-basis: 100%; font-size: 0.85rem; opacity: 0.85; }
 .bank-page-go { font-weight: 800; font-size: 1.2rem; }
-.kurs-work.is-page .work-container { max-width: 1280px; }
-.page-frame { display: block; width: 100%; height: calc(100vh - 210px); min-height: 520px; border: 0; border-radius: var(--radius-md); background: #fff; box-shadow: var(--shadow-sm); }
+/* Готова сторінка банку: на всю ширину, без заголовка кабінету — сторінка має свій заголовок. */
+.kurs-work.is-page .work-container { max-width: none; padding: 0; }
+.kurs-work.is-page .work-back { display: block; width: 100%; max-width: 1180px; margin: 0 auto; padding: var(--space-3) 16px 0; text-align: left; }
+.kurs-work.is-page #work-src, .kurs-work.is-page #work-title, .kurs-work.is-page #work-sub { display: none; }
+body:has(.kurs-work.is-page:not([hidden])) .kurs-foot { display: none; }
+.page-frame { display: block; width: 100%; height: calc(100vh - 110px); height: calc(100dvh - 110px); min-height: 480px; border: 0; background: transparent; }

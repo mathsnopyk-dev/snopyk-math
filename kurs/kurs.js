@@ -213,8 +213,10 @@
     return t.n + " " + plural(t.n, "завдання", "завдання", "завдань");
   }
   function renderBank() {
-    var ts = state.bank || [], open = state.bankOpen || {};
-    if (!ts.length) { $("bank-h").hidden = true; $("bank").previousElementSibling.hidden = true; $("bank").innerHTML = ""; return; }
+    // У банку лише сторінка «НМТ і ЗНО за темами» (картка вгорі) і повні тести НМТ минулих років.
+    // Теми, уроки й симуляції С можна й далі призначати через таблицю — вони відкриються в «Моїх завданнях».
+    var ts = (state.bank || []).filter(function (t) { return t.k === "nmt"; }), open = state.bankOpen || {};
+    if (!ts.length && !(state.pages || []).length) { $("bank-h").hidden = true; $("bank").previousElementSibling.hidden = true; $("bank").innerHTML = ""; return; }
     var groups = [];
     ts.forEach(function (t) {
       var g = groups.filter(function (x) { return x.name === t.g; })[0];
@@ -290,7 +292,9 @@
       var f = document.createElement("iframe");
       f.className = "page-frame";
       f.title = r.t || "Банк завдань";
-      f.srcdoc = r.html;
+      // Шапку й підвал самої сторінки ховаємо: у кабінеті вже є свої, тож сторінка виглядає як частина кабінету.
+      var fix = "<style>.top-bar,.site-foot{display:none!important}.wrap{padding-block:4px 40px!important}</style>";
+      f.srcdoc = r.html.indexOf("</head>") > 0 ? r.html.replace("</head>", fix + "</head>") : fix + r.html;
       $("work-body").innerHTML = "";
       $("work-body").appendChild(f);
     });
