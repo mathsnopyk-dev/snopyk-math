@@ -269,6 +269,7 @@ h1, h2, h3, p { margin: 0; }
 @media (max-width: 1023px) {
   .main-nav { display: none; }
   .header-actions .btn-sm { display: none; }
+  .header-actions .btn-sm.header-cabinet { display: inline-flex; padding: 9px 14px; }
   .burger { display: inline-flex; }
 }
 
